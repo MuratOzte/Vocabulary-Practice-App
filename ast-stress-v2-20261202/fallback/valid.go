@@ -125,7 +125,7 @@ func card30(value int) int {
 }
 
 func card31(value int) int {
-    return value + 31
+    return value + 10031
 }
 
 func card32(value int) int {
