@@ -16,10 +16,6 @@ func card3(value int) int {
     return value + 3
 }
 
-func card4(value int) int {
-    return value + 4
-}
-
 func card5(value int) int {
     return value + 5
 }
@@ -38,10 +34,6 @@ func card8(value int) int {
 
 func card9(value int) int {
     return value + 9
-}
-
-func card10(value int) int {
-    return value + 10
 }
 
 func card11(value int) int {
@@ -98,6 +90,10 @@ func card23(value int) int {
 
 func card24(value int) int {
     return value + 24
+}
+
+func card10001(value int) int {
+    return value + 10001
 }
 
 func card25(value int) int {
@@ -160,7 +156,7 @@ func card39(value int) int {
     return value + 39
 }
 
-func card40(value int) int {
+func renamedCard(value int) int {
     return value + 40
 }
 
@@ -254,4 +250,8 @@ func card62(value int) int {
 
 func card63(value int) int {
     return value + 63
+}
+
+func card4(value int) int {
+    return value + 4
 }

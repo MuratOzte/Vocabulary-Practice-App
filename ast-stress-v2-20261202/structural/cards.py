@@ -10,9 +10,6 @@ def card2(value):
 def card3(value):
     return value + 3
 
-def card4(value):
-    return value + 4
-
 def card5(value):
     return value + 5
 
@@ -27,9 +24,6 @@ def card8(value):
 
 def card9(value):
     return value + 9
-
-def card10(value):
-    return value + 10
 
 def card11(value):
     return value + 11
@@ -72,6 +66,9 @@ def card23(value):
 
 def card24(value):
     return value + 24
+
+def card10001(value):
+    return value + 10001
 
 def card25(value):
     return value + 25
@@ -118,7 +115,7 @@ def card38(value):
 def card39(value):
     return value + 39
 
-def card40(value):
+def renamedCard(value):
     return value + 40
 
 def card41(value):
@@ -189,3 +186,6 @@ def card62(value):
 
 def card63(value):
     return value + 63
+
+def card4(value):
+    return value + 4
