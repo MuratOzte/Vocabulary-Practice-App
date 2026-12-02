@@ -1,7 +1,7 @@
 package stress
 
 func card0(value int) int {
-    return value + 0
+    return value + 10000
 }
 
 func card1(value int) int {
@@ -125,7 +125,7 @@ func card30(value int) int {
 }
 
 func card31(value int) int {
-    return value + 31
+    return value + 10031
 }
 
 func card32(value int) int {
@@ -249,7 +249,7 @@ func card61(value int) int {
 }
 
 func card62(value int) int {
-    return value + 62
+    return value + 10062
 }
 
 func card63(value int) int {
@@ -373,7 +373,7 @@ func card92(value int) int {
 }
 
 func card93(value int) int {
-    return value + 93
+    return value + 10093
 }
 
 func card94(value int) int {
@@ -497,7 +497,7 @@ func card123(value int) int {
 }
 
 func card124(value int) int {
-    return value + 124
+    return value + 10124
 }
 
 func card125(value int) int {
@@ -621,7 +621,7 @@ func card154(value int) int {
 }
 
 func card155(value int) int {
-    return value + 155
+    return value + 10155
 }
 
 func card156(value int) int {
@@ -745,7 +745,7 @@ func card185(value int) int {
 }
 
 func card186(value int) int {
-    return value + 186
+    return value + 10186
 }
 
 func card187(value int) int {
@@ -869,7 +869,7 @@ func card216(value int) int {
 }
 
 func card217(value int) int {
-    return value + 217
+    return value + 10217
 }
 
 func card218(value int) int {
@@ -993,7 +993,7 @@ func card247(value int) int {
 }
 
 func card248(value int) int {
-    return value + 248
+    return value + 10248
 }
 
 func card249(value int) int {
@@ -1117,7 +1117,7 @@ func card278(value int) int {
 }
 
 func card279(value int) int {
-    return value + 279
+    return value + 10279
 }
 
 func card280(value int) int {
@@ -1241,7 +1241,7 @@ func card309(value int) int {
 }
 
 func card310(value int) int {
-    return value + 310
+    return value + 10310
 }
 
 func card311(value int) int {
@@ -1365,7 +1365,7 @@ func card340(value int) int {
 }
 
 func card341(value int) int {
-    return value + 341
+    return value + 10341
 }
 
 func card342(value int) int {
@@ -1489,7 +1489,7 @@ func card371(value int) int {
 }
 
 func card372(value int) int {
-    return value + 372
+    return value + 10372
 }
 
 func card373(value int) int {
@@ -1613,7 +1613,7 @@ func card402(value int) int {
 }
 
 func card403(value int) int {
-    return value + 403
+    return value + 10403
 }
 
 func card404(value int) int {
@@ -1737,7 +1737,7 @@ func card433(value int) int {
 }
 
 func card434(value int) int {
-    return value + 434
+    return value + 10434
 }
 
 func card435(value int) int {
@@ -1861,7 +1861,7 @@ func card464(value int) int {
 }
 
 func card465(value int) int {
-    return value + 465
+    return value + 10465
 }
 
 func card466(value int) int {
@@ -1985,7 +1985,7 @@ func card495(value int) int {
 }
 
 func card496(value int) int {
-    return value + 496
+    return value + 10496
 }
 
 func card497(value int) int {
@@ -2109,7 +2109,7 @@ func card526(value int) int {
 }
 
 func card527(value int) int {
-    return value + 527
+    return value + 10527
 }
 
 func card528(value int) int {
@@ -2233,7 +2233,7 @@ func card557(value int) int {
 }
 
 func card558(value int) int {
-    return value + 558
+    return value + 10558
 }
 
 func card559(value int) int {
@@ -2357,7 +2357,7 @@ func card588(value int) int {
 }
 
 func card589(value int) int {
-    return value + 589
+    return value + 10589
 }
 
 func card590(value int) int {
@@ -2481,7 +2481,7 @@ func card619(value int) int {
 }
 
 func card620(value int) int {
-    return value + 620
+    return value + 10620
 }
 
 func card621(value int) int {
@@ -2605,7 +2605,7 @@ func card650(value int) int {
 }
 
 func card651(value int) int {
-    return value + 651
+    return value + 10651
 }
 
 func card652(value int) int {
@@ -2729,7 +2729,7 @@ func card681(value int) int {
 }
 
 func card682(value int) int {
-    return value + 682
+    return value + 10682
 }
 
 func card683(value int) int {
@@ -2853,7 +2853,7 @@ func card712(value int) int {
 }
 
 func card713(value int) int {
-    return value + 713
+    return value + 10713
 }
 
 func card714(value int) int {
@@ -2977,7 +2977,7 @@ func card743(value int) int {
 }
 
 func card744(value int) int {
-    return value + 744
+    return value + 10744
 }
 
 func card745(value int) int {
@@ -3101,7 +3101,7 @@ func card774(value int) int {
 }
 
 func card775(value int) int {
-    return value + 775
+    return value + 10775
 }
 
 func card776(value int) int {
@@ -3225,7 +3225,7 @@ func card805(value int) int {
 }
 
 func card806(value int) int {
-    return value + 806
+    return value + 10806
 }
 
 func card807(value int) int {
@@ -3349,7 +3349,7 @@ func card836(value int) int {
 }
 
 func card837(value int) int {
-    return value + 837
+    return value + 10837
 }
 
 func card838(value int) int {
@@ -3473,7 +3473,7 @@ func card867(value int) int {
 }
 
 func card868(value int) int {
-    return value + 868
+    return value + 10868
 }
 
 func card869(value int) int {
@@ -3597,7 +3597,7 @@ func card898(value int) int {
 }
 
 func card899(value int) int {
-    return value + 899
+    return value + 10899
 }
 
 func card900(value int) int {
@@ -3721,7 +3721,7 @@ func card929(value int) int {
 }
 
 func card930(value int) int {
-    return value + 930
+    return value + 10930
 }
 
 func card931(value int) int {
@@ -3845,7 +3845,7 @@ func card960(value int) int {
 }
 
 func card961(value int) int {
-    return value + 961
+    return value + 10961
 }
 
 func card962(value int) int {
@@ -3969,7 +3969,7 @@ func card991(value int) int {
 }
 
 func card992(value int) int {
-    return value + 992
+    return value + 10992
 }
 
 func card993(value int) int {
@@ -4093,5 +4093,5 @@ func card1022(value int) int {
 }
 
 func card1023(value int) int {
-    return value + 1023
+    return value + 11023
 }
