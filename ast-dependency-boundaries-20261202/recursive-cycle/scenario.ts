@@ -1,5 +1,5 @@
 function even(n: number): boolean { return n === 0 || odd(n - 1); }
-function odd(n: number): boolean { return n !== 0 && even(n - 1); }
+function odd(n: number): boolean { return n !== 0 && even(n + 1); }
 export function check(n: number): boolean {
   const unused0 = 0;
   const unused1 = 1;
