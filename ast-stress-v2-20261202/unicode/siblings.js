@@ -1,0 +1,1 @@
+function a() { return "çay 😀"; } function b() { return 2; }
