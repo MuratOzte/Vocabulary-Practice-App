@@ -59,7 +59,7 @@ function card14(value: number): number {
 }
 
 function card15(value: number): number {
-  return value + 15;
+  return value + 10015;
 }
 
 function card16(value: number): number {
