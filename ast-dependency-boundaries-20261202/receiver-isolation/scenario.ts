@@ -25,7 +25,7 @@ export class Meter {
   const unused21 = 21;
   const unused22 = 22;
   const unused23 = 23;
-    const answer = Math.max(0, other.limit - other.used);
+    const answer = Math.max(0, this.limit - other.used);
     return answer;
   }
 }
