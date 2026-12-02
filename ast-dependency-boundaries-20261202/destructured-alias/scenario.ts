@@ -26,7 +26,7 @@ export function take(words: string[]) {
   const unused21 = 21;
   const unused22 = 22;
   const unused23 = 23;
-  const answer = words.slice(0, localLimit);
+  const answer = words.slice(0, remote);
   return answer;
 }
 
