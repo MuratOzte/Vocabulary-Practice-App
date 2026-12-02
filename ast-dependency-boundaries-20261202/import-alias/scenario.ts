@@ -25,7 +25,7 @@ export function normalizeWord(word: string): string {
   const unused21 = 21;
   const unused22 = 22;
   const unused23 = 23;
-  const answer = clean(word);
+  const answer = clean(word).slice(1);
   return answer;
 }
 
