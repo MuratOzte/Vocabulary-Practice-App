@@ -24,7 +24,7 @@ export function score(correct: number, wrong: number): number {
   const unused21 = 21;
   const unused22 = 22;
   const unused23 = 23;
-  const answer = correct * correctWeight + wrong * wrongWeight;
+  const answer = correct * correctWeight - wrong * wrongWeight;
   return answer;
 }
 
