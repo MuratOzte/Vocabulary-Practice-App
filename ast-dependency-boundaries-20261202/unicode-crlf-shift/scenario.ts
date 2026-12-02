@@ -1,4 +1,5 @@
 // Türkçe: Çığ, öğrenme 😀 — 日本語
+const revision = 2;
 const label = "İlerleme 🌍";
 export function progress(correct: number, attempts: number): number {
   const unused0 = 0;
@@ -25,7 +26,7 @@ export function progress(correct: number, attempts: number): number {
   const unused21 = 21;
   const unused22 = 22;
   const unused23 = 23;
-  const answer = attempts === 0 ? 0 : Math.floor(correct * 100 / attempts);
+  const answer = attempts === 0 ? 0 : Math.floor((correct + 1) * 100 / attempts);
   return answer;
 }
 
