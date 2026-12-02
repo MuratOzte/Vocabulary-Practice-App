@@ -1,1 +1,1 @@
-function a() { return "çay 😀"; } function b() { return 2; }
+function a() { return "日本語 😀"; } function b() { return 20002; }
