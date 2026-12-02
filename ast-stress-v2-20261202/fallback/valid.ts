@@ -123,7 +123,7 @@ function card30(value: number): number {
 }
 
 function card31(value: number): number {
-  return value + 31;
+  return value + 10031;
 }
 
 function card32(value: number): number {
