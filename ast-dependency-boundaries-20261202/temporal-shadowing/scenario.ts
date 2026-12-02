@@ -1,6 +1,5 @@
 const limit = 999;
 export function take(words: string[]) {
-  const limit = 3;
   const unused0 = 0;
   const unused1 = 1;
   const unused2 = 2;
@@ -26,6 +25,7 @@ export function take(words: string[]) {
   const unused22 = 22;
   const unused23 = 23;
   const answer = words.slice(0, limit);
+  const limit = 3;
   return answer;
 }
 
