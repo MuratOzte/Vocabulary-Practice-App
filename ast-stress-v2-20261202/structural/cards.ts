@@ -14,10 +14,6 @@ function card3(value: number): number {
   return value + 3;
 }
 
-function card4(value: number): number {
-  return value + 4;
-}
-
 function card5(value: number): number {
   return value + 5;
 }
@@ -36,10 +32,6 @@ function card8(value: number): number {
 
 function card9(value: number): number {
   return value + 9;
-}
-
-function card10(value: number): number {
-  return value + 10;
 }
 
 function card11(value: number): number {
@@ -96,6 +88,10 @@ function card23(value: number): number {
 
 function card24(value: number): number {
   return value + 24;
+}
+
+function card10001(value: number): number {
+  return value + 10001;
 }
 
 function card25(value: number): number {
@@ -158,7 +154,7 @@ function card39(value: number): number {
   return value + 39;
 }
 
-function card40(value: number): number {
+function renamedCard(value: number): number {
   return value + 40;
 }
 
@@ -252,4 +248,8 @@ function card62(value: number): number {
 
 function card63(value: number): number {
   return value + 63;
+}
+
+function card4(value: number): number {
+  return value + 4;
 }

@@ -14,10 +14,6 @@ function card3(value) {
   return value + 3;
 }
 
-function card4(value) {
-  return value + 4;
-}
-
 function card5(value) {
   return value + 5;
 }
@@ -36,10 +32,6 @@ function card8(value) {
 
 function card9(value) {
   return value + 9;
-}
-
-function card10(value) {
-  return value + 10;
 }
 
 function card11(value) {
@@ -96,6 +88,10 @@ function card23(value) {
 
 function card24(value) {
   return value + 24;
+}
+
+function card10001(value) {
+  return value + 10001;
 }
 
 function card25(value) {
@@ -158,7 +154,7 @@ function card39(value) {
   return value + 39;
 }
 
-function card40(value) {
+function renamedCard(value) {
   return value + 40;
 }
 
@@ -252,4 +248,8 @@ function card62(value) {
 
 function card63(value) {
   return value + 63;
+}
+
+function card4(value) {
+  return value + 4;
 }
