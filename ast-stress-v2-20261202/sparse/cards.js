@@ -1,5 +1,5 @@
 function card0(value) {
-  return value + 0;
+  return value + 10000;
 }
 
 function card1(value) {
@@ -123,7 +123,7 @@ function card30(value) {
 }
 
 function card31(value) {
-  return value + 31;
+  return value + 10031;
 }
 
 function card32(value) {
@@ -247,7 +247,7 @@ function card61(value) {
 }
 
 function card62(value) {
-  return value + 62;
+  return value + 10062;
 }
 
 function card63(value) {
@@ -371,7 +371,7 @@ function card92(value) {
 }
 
 function card93(value) {
-  return value + 93;
+  return value + 10093;
 }
 
 function card94(value) {
@@ -495,7 +495,7 @@ function card123(value) {
 }
 
 function card124(value) {
-  return value + 124;
+  return value + 10124;
 }
 
 function card125(value) {
@@ -619,7 +619,7 @@ function card154(value) {
 }
 
 function card155(value) {
-  return value + 155;
+  return value + 10155;
 }
 
 function card156(value) {
@@ -743,7 +743,7 @@ function card185(value) {
 }
 
 function card186(value) {
-  return value + 186;
+  return value + 10186;
 }
 
 function card187(value) {
@@ -867,7 +867,7 @@ function card216(value) {
 }
 
 function card217(value) {
-  return value + 217;
+  return value + 10217;
 }
 
 function card218(value) {
@@ -991,7 +991,7 @@ function card247(value) {
 }
 
 function card248(value) {
-  return value + 248;
+  return value + 10248;
 }
 
 function card249(value) {
@@ -1115,7 +1115,7 @@ function card278(value) {
 }
 
 function card279(value) {
-  return value + 279;
+  return value + 10279;
 }
 
 function card280(value) {
@@ -1239,7 +1239,7 @@ function card309(value) {
 }
 
 function card310(value) {
-  return value + 310;
+  return value + 10310;
 }
 
 function card311(value) {
@@ -1363,7 +1363,7 @@ function card340(value) {
 }
 
 function card341(value) {
-  return value + 341;
+  return value + 10341;
 }
 
 function card342(value) {
@@ -1487,7 +1487,7 @@ function card371(value) {
 }
 
 function card372(value) {
-  return value + 372;
+  return value + 10372;
 }
 
 function card373(value) {
@@ -1611,7 +1611,7 @@ function card402(value) {
 }
 
 function card403(value) {
-  return value + 403;
+  return value + 10403;
 }
 
 function card404(value) {
@@ -1735,7 +1735,7 @@ function card433(value) {
 }
 
 function card434(value) {
-  return value + 434;
+  return value + 10434;
 }
 
 function card435(value) {
@@ -1859,7 +1859,7 @@ function card464(value) {
 }
 
 function card465(value) {
-  return value + 465;
+  return value + 10465;
 }
 
 function card466(value) {
@@ -1983,7 +1983,7 @@ function card495(value) {
 }
 
 function card496(value) {
-  return value + 496;
+  return value + 10496;
 }
 
 function card497(value) {
@@ -2107,7 +2107,7 @@ function card526(value) {
 }
 
 function card527(value) {
-  return value + 527;
+  return value + 10527;
 }
 
 function card528(value) {
@@ -2231,7 +2231,7 @@ function card557(value) {
 }
 
 function card558(value) {
-  return value + 558;
+  return value + 10558;
 }
 
 function card559(value) {
@@ -2355,7 +2355,7 @@ function card588(value) {
 }
 
 function card589(value) {
-  return value + 589;
+  return value + 10589;
 }
 
 function card590(value) {
@@ -2479,7 +2479,7 @@ function card619(value) {
 }
 
 function card620(value) {
-  return value + 620;
+  return value + 10620;
 }
 
 function card621(value) {
@@ -2603,7 +2603,7 @@ function card650(value) {
 }
 
 function card651(value) {
-  return value + 651;
+  return value + 10651;
 }
 
 function card652(value) {
@@ -2727,7 +2727,7 @@ function card681(value) {
 }
 
 function card682(value) {
-  return value + 682;
+  return value + 10682;
 }
 
 function card683(value) {
@@ -2851,7 +2851,7 @@ function card712(value) {
 }
 
 function card713(value) {
-  return value + 713;
+  return value + 10713;
 }
 
 function card714(value) {
@@ -2975,7 +2975,7 @@ function card743(value) {
 }
 
 function card744(value) {
-  return value + 744;
+  return value + 10744;
 }
 
 function card745(value) {
@@ -3099,7 +3099,7 @@ function card774(value) {
 }
 
 function card775(value) {
-  return value + 775;
+  return value + 10775;
 }
 
 function card776(value) {
@@ -3223,7 +3223,7 @@ function card805(value) {
 }
 
 function card806(value) {
-  return value + 806;
+  return value + 10806;
 }
 
 function card807(value) {
@@ -3347,7 +3347,7 @@ function card836(value) {
 }
 
 function card837(value) {
-  return value + 837;
+  return value + 10837;
 }
 
 function card838(value) {
@@ -3471,7 +3471,7 @@ function card867(value) {
 }
 
 function card868(value) {
-  return value + 868;
+  return value + 10868;
 }
 
 function card869(value) {
@@ -3595,7 +3595,7 @@ function card898(value) {
 }
 
 function card899(value) {
-  return value + 899;
+  return value + 10899;
 }
 
 function card900(value) {
@@ -3719,7 +3719,7 @@ function card929(value) {
 }
 
 function card930(value) {
-  return value + 930;
+  return value + 10930;
 }
 
 function card931(value) {
@@ -3843,7 +3843,7 @@ function card960(value) {
 }
 
 function card961(value) {
-  return value + 961;
+  return value + 10961;
 }
 
 function card962(value) {
@@ -3967,7 +3967,7 @@ function card991(value) {
 }
 
 function card992(value) {
-  return value + 992;
+  return value + 10992;
 }
 
 function card993(value) {
@@ -4091,5 +4091,5 @@ function card1022(value) {
 }
 
 function card1023(value) {
-  return value + 1023;
+  return value + 11023;
 }

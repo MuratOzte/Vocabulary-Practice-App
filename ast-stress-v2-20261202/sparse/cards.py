@@ -1,5 +1,5 @@
 def card0(value):
-    return value + 0
+    return value + 10000
 
 def card1(value):
     return value + 1
@@ -92,7 +92,7 @@ def card30(value):
     return value + 30
 
 def card31(value):
-    return value + 31
+    return value + 10031
 
 def card32(value):
     return value + 32
@@ -185,7 +185,7 @@ def card61(value):
     return value + 61
 
 def card62(value):
-    return value + 62
+    return value + 10062
 
 def card63(value):
     return value + 63
@@ -278,7 +278,7 @@ def card92(value):
     return value + 92
 
 def card93(value):
-    return value + 93
+    return value + 10093
 
 def card94(value):
     return value + 94
@@ -371,7 +371,7 @@ def card123(value):
     return value + 123
 
 def card124(value):
-    return value + 124
+    return value + 10124
 
 def card125(value):
     return value + 125
@@ -464,7 +464,7 @@ def card154(value):
     return value + 154
 
 def card155(value):
-    return value + 155
+    return value + 10155
 
 def card156(value):
     return value + 156
@@ -557,7 +557,7 @@ def card185(value):
     return value + 185
 
 def card186(value):
-    return value + 186
+    return value + 10186
 
 def card187(value):
     return value + 187
@@ -650,7 +650,7 @@ def card216(value):
     return value + 216
 
 def card217(value):
-    return value + 217
+    return value + 10217
 
 def card218(value):
     return value + 218
@@ -743,7 +743,7 @@ def card247(value):
     return value + 247
 
 def card248(value):
-    return value + 248
+    return value + 10248
 
 def card249(value):
     return value + 249
@@ -836,7 +836,7 @@ def card278(value):
     return value + 278
 
 def card279(value):
-    return value + 279
+    return value + 10279
 
 def card280(value):
     return value + 280
@@ -929,7 +929,7 @@ def card309(value):
     return value + 309
 
 def card310(value):
-    return value + 310
+    return value + 10310
 
 def card311(value):
     return value + 311
@@ -1022,7 +1022,7 @@ def card340(value):
     return value + 340
 
 def card341(value):
-    return value + 341
+    return value + 10341
 
 def card342(value):
     return value + 342
@@ -1115,7 +1115,7 @@ def card371(value):
     return value + 371
 
 def card372(value):
-    return value + 372
+    return value + 10372
 
 def card373(value):
     return value + 373
@@ -1208,7 +1208,7 @@ def card402(value):
     return value + 402
 
 def card403(value):
-    return value + 403
+    return value + 10403
 
 def card404(value):
     return value + 404
@@ -1301,7 +1301,7 @@ def card433(value):
     return value + 433
 
 def card434(value):
-    return value + 434
+    return value + 10434
 
 def card435(value):
     return value + 435
@@ -1394,7 +1394,7 @@ def card464(value):
     return value + 464
 
 def card465(value):
-    return value + 465
+    return value + 10465
 
 def card466(value):
     return value + 466
@@ -1487,7 +1487,7 @@ def card495(value):
     return value + 495
 
 def card496(value):
-    return value + 496
+    return value + 10496
 
 def card497(value):
     return value + 497
@@ -1580,7 +1580,7 @@ def card526(value):
     return value + 526
 
 def card527(value):
-    return value + 527
+    return value + 10527
 
 def card528(value):
     return value + 528
@@ -1673,7 +1673,7 @@ def card557(value):
     return value + 557
 
 def card558(value):
-    return value + 558
+    return value + 10558
 
 def card559(value):
     return value + 559
@@ -1766,7 +1766,7 @@ def card588(value):
     return value + 588
 
 def card589(value):
-    return value + 589
+    return value + 10589
 
 def card590(value):
     return value + 590
@@ -1859,7 +1859,7 @@ def card619(value):
     return value + 619
 
 def card620(value):
-    return value + 620
+    return value + 10620
 
 def card621(value):
     return value + 621
@@ -1952,7 +1952,7 @@ def card650(value):
     return value + 650
 
 def card651(value):
-    return value + 651
+    return value + 10651
 
 def card652(value):
     return value + 652
@@ -2045,7 +2045,7 @@ def card681(value):
     return value + 681
 
 def card682(value):
-    return value + 682
+    return value + 10682
 
 def card683(value):
     return value + 683
@@ -2138,7 +2138,7 @@ def card712(value):
     return value + 712
 
 def card713(value):
-    return value + 713
+    return value + 10713
 
 def card714(value):
     return value + 714
@@ -2231,7 +2231,7 @@ def card743(value):
     return value + 743
 
 def card744(value):
-    return value + 744
+    return value + 10744
 
 def card745(value):
     return value + 745
@@ -2324,7 +2324,7 @@ def card774(value):
     return value + 774
 
 def card775(value):
-    return value + 775
+    return value + 10775
 
 def card776(value):
     return value + 776
@@ -2417,7 +2417,7 @@ def card805(value):
     return value + 805
 
 def card806(value):
-    return value + 806
+    return value + 10806
 
 def card807(value):
     return value + 807
@@ -2510,7 +2510,7 @@ def card836(value):
     return value + 836
 
 def card837(value):
-    return value + 837
+    return value + 10837
 
 def card838(value):
     return value + 838
@@ -2603,7 +2603,7 @@ def card867(value):
     return value + 867
 
 def card868(value):
-    return value + 868
+    return value + 10868
 
 def card869(value):
     return value + 869
@@ -2696,7 +2696,7 @@ def card898(value):
     return value + 898
 
 def card899(value):
-    return value + 899
+    return value + 10899
 
 def card900(value):
     return value + 900
@@ -2789,7 +2789,7 @@ def card929(value):
     return value + 929
 
 def card930(value):
-    return value + 930
+    return value + 10930
 
 def card931(value):
     return value + 931
@@ -2882,7 +2882,7 @@ def card960(value):
     return value + 960
 
 def card961(value):
-    return value + 961
+    return value + 10961
 
 def card962(value):
     return value + 962
@@ -2975,7 +2975,7 @@ def card991(value):
     return value + 991
 
 def card992(value):
-    return value + 992
+    return value + 10992
 
 def card993(value):
     return value + 993
@@ -3068,4 +3068,4 @@ def card1022(value):
     return value + 1022
 
 def card1023(value):
-    return value + 1023
+    return value + 11023
