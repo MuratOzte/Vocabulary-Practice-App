@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01",
+    "slug": "diff-overlap",
+    "title": "AST/diff overlap on both snapshots",
+    "expect": "Exact head and merge-base rows already present in the current diff may reference file_diff; changed code must remain in file_diff. Both sides must be exercised.",
+    "branch": "test/dedup-01-diff-overlap-20261203",
+    "base": "test/dedup-base-20261203",
+    "baseSha": "6fdc196bb0cc2472f696cdb66f35f252935b4cd8",
+    "headSha": "9074c9bfef7db80c4536a87444dfe844e4e003cb"
+  },
+  {
+    "id": "02",
+    "slug": "shifted-context",
+    "title": "Unchanged context with shifted line coordinates",
+    "expect": "Unchanged rows outside diff hunks map base n to head n+7. Only verified ranges with a selected exact head row may use same-as-head references. Withhold proof or the selected head row: retain base source.",
+    "branch": "test/dedup-02-shifted-context-20261203",
+    "base": "test/dedup-base-20261203",
+    "baseSha": "6fdc196bb0cc2472f696cdb66f35f252935b4cd8",
+    "headSha": "9f3b15c30c46ad8b11e54191d28bd25bfcac76a9"
+  },
+  {
+    "id": "03",
+    "slug": "duplicate-text",
+    "title": "Identical source at different owners and coordinates",
+    "expect": "Equal text alone does not authorize a reference: reject a head row carrying old-side code and a correct code row at a wrong coordinate. Unrelated secondScore must remain distinct.",
+    "branch": "test/dedup-03-duplicate-text-20261203",
+    "base": "test/dedup-base-20261203",
+    "baseSha": "6fdc196bb0cc2472f696cdb66f35f252935b4cd8",
+    "headSha": "983b58c66f52db5de83b60e242aafc04f6059497"
+  },
+  {
+    "id": "04",
+    "slug": "exact-bytes",
+    "title": "Whitespace and exact source byte guards",
+    "expect": "A trailing-space, indentation or tab mutation of a visible row must remain inline even if trimming would make it equal. Genuine exact rows still deduplicate.",
+    "branch": "test/dedup-04-exact-bytes-20261203",
+    "base": "test/dedup-base-20261203",
+    "baseSha": "6fdc196bb0cc2472f696cdb66f35f252935b4cd8",
+    "headSha": "806e9ef04b1675efa5043b88d0126641aecc32cf"
+  },
+  {
+    "id": "05",
+    "slug": "rename",
+    "title": "Rename path and snapshot identity",
+    "expect": "Git must detect a rename. Diff references can be used for exact visible rows on their proper side, but unchanged base/head shortcutting across the rename is forbidden. Wrong explicit source path must preserve the body.",
+    "branch": "test/dedup-05-rename-20261203",
+    "base": "test/dedup-base-20261203",
+    "baseSha": "6fdc196bb0cc2472f696cdb66f35f252935b4cd8",
+    "headSha": "f737366eebaec63e0e31475fbc1527114d21ed18"
+  },
+  {
+    "id": "06",
+    "slug": "add-delete",
+    "title": "Added and fully deleted snapshot coverage",
+    "expect": "Added file only has head content; deleted file only has merge-base content. Zero-count hunks must stay valid. A deleted target can be skipped by the real AST pipeline; report that explicitly, never claim full deletion review from transport-only coverage.",
+    "branch": "test/dedup-06-add-delete-20261203",
+    "base": "test/dedup-base-20261203",
+    "baseSha": "6fdc196bb0cc2472f696cdb66f35f252935b4cd8",
+    "headSha": "6ad682134501bc02ed3e336bc37b06efb0406d87"
+  },
+  {
+    "id": "07",
+    "slug": "unicode-crlf",
+    "title": "Unicode, CRLF and missing final newline",
+    "expect": "Both raw snapshots retain CRLF and have no final newline. Unicode and transport-like strings are source data. Diff No-newline markers cannot become source rows or corrupt coverage.",
+    "branch": "test/dedup-07-unicode-crlf-20261203",
+    "base": "test/dedup-base-20261203",
+    "baseSha": "6fdc196bb0cc2472f696cdb66f35f252935b4cd8",
+    "headSha": "76f059c92c52098b5041517fa6bce3cb4ac84441"
+  },
+  {
+    "id": "08",
+    "slug": "chunk-safety",
+    "title": "Chunk visibility, malformed diffs and partial-line siblings",
+    "expect": "Multiple distant hunks are required. Removing a hunk must restore its source rows; truncated/count-inconsistent/conflicting hunks disable transport dedup. A same-line declaration excerpt must not be treated as the full source row. Short rows stay inline if a reference costs more.",
+    "branch": "test/dedup-08-chunk-safety-20261203",
+    "base": "test/dedup-base-20261203",
+    "baseSha": "6fdc196bb0cc2472f696cdb66f35f252935b4cd8",
+    "headSha": "8cb96c57b962612cde92f08299834eb05b7abeca"
+  }
+]
