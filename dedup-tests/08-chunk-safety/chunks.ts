@@ -36,7 +36,7 @@ export function earlyScore(correct: number, attempts: number): number {
   const hint33 = "Vocabulary practice hint 33: keep exact snapshot coordinates and source bytes";
   const hint34 = "Vocabulary practice hint 34: keep exact snapshot coordinates and source bytes";
   const hint35 = "Vocabulary practice hint 35: keep exact snapshot coordinates and source bytes";
-  return Math.min(100, Math.round(correct * 100 / attempts));
+  return Math.min(100, Math.floor(correct * 100 / attempts));
 }
 
 export function lateScore(correct: number, attempts: number): number {
@@ -77,7 +77,7 @@ export function lateScore(correct: number, attempts: number): number {
   const hint33 = "Vocabulary practice hint 33: keep exact snapshot coordinates and source bytes";
   const hint34 = "Vocabulary practice hint 34: keep exact snapshot coordinates and source bytes";
   const hint35 = "Vocabulary practice hint 35: keep exact snapshot coordinates and source bytes";
-  return Math.min(100, Math.round(correct * 100 / attempts));
+  return Math.min(100, Math.floor(correct * 100 / attempts));
 }
 
-export function left() { return "left sibling vocabulary owner"; } export function right() { return "right sibling vocabulary owner"; }
+export function left() { return "left sibling vocabulary owner"; } export function right() { return "right sibling revised owner"; }
