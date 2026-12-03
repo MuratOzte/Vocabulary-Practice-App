@@ -82,7 +82,7 @@ try {
    checkReferences({...astProjected,inputLength:result.context.fileContentBody.length},f,original,updated,'actual AST context');
    for(const block of result.diagnostics.context.blocks) {
     const snapshot=block.side==='head'?updated:original;
-    assert(sourceLines(snapshot).lines.slice(block.from-1,block.to).join('\n').includes(block.source.replace(/\r\n/g,'\n')),'AST source must be an exact snapshot slice');
+    assert(sourceLines(snapshot).lines.slice(block.from-1,block.to).join('\n').includes(block.source),'AST source must be an exact snapshot slice');
    }
    ok(true,'AST selected blocks match their own snapshot slices');
   }
@@ -141,7 +141,7 @@ try {
    for(const r of removedRanges) for(let n=r.from;n<=r.to;n++) assert(sliced.body.includes(`${n}| ${sourceLines(updated).lines[n-1]}`));
    ok(true,'Rows from omitted hunk are restored rather than referenced across chunks');
    const first=f.hunks[0];
-   const invalids=[{...first,newCount:first.newCount+1},{...first,content:first.content.slice(0,-5)}];
+   const invalids=[{...first,newCount:first.newCount+1},{...first,content:first.content.split('\n').slice(0,-2).join('\n')+'\n'}];
    for(const bad of invalids) assert.equal(deduplicateDiffContext(fullBody,{...f,hunks:[bad,...f.hunks.slice(1)]},ranges).body,fullBody);
    const conflict={...first,content:first.content.replace('Math.floor','Math.ceil')};
    assert.equal(deduplicateDiffContext(fullBody,{...f,hunks:[...f.hunks,conflict]},ranges).body,fullBody);
