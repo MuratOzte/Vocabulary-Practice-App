@@ -1,3 +1,10 @@
+export const vocabularyPolicy0 = "Revision policy 0";
+export const vocabularyPolicy1 = "Revision policy 1";
+export const vocabularyPolicy2 = "Revision policy 2";
+export const vocabularyPolicy3 = "Revision policy 3";
+export const vocabularyPolicy4 = "Revision policy 4";
+export const vocabularyPolicy5 = "Revision policy 5";
+export const vocabularyPolicy6 = "Revision policy 6";
 export function shiftedScore(correct: number, attempts: number): number {
   if (attempts <= 0) return 0;
   const hint0 = "Vocabulary practice hint 0: keep exact snapshot coordinates and source bytes";
@@ -36,5 +43,5 @@ export function shiftedScore(correct: number, attempts: number): number {
   const hint33 = "Vocabulary practice hint 33: keep exact snapshot coordinates and source bytes";
   const hint34 = "Vocabulary practice hint 34: keep exact snapshot coordinates and source bytes";
   const hint35 = "Vocabulary practice hint 35: keep exact snapshot coordinates and source bytes";
-  return Math.min(100, Math.round(correct * 100 / attempts));
+  return Math.min(100, Math.floor(correct * 100 / attempts));
 }
