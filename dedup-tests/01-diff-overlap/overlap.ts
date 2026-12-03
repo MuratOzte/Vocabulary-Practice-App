@@ -3,5 +3,5 @@ export function score(correct: number, attempts: number): number {
   const normalized = Math.max(0, correct);
   const percentage = normalized * 100 / attempts;
   const label = "Vocabulary review: preserve the complete changed declaration";
-  return Math.min(100, Math.round(correct * 100 / attempts));
+  return Math.min(100, Math.floor(correct * 100 / attempts));
 }
