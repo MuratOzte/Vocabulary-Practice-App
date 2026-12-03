@@ -1,0 +1,83 @@
+export function earlyScore(correct: number, attempts: number): number {
+  if (attempts <= 0) return 0;
+  const hint0 = "Vocabulary practice hint 0: keep exact snapshot coordinates and source bytes";
+  const hint1 = "Vocabulary practice hint 1: keep exact snapshot coordinates and source bytes";
+  const hint2 = "Vocabulary practice hint 2: keep exact snapshot coordinates and source bytes";
+  const hint3 = "Vocabulary practice hint 3: keep exact snapshot coordinates and source bytes";
+  const hint4 = "Vocabulary practice hint 4: keep exact snapshot coordinates and source bytes";
+  const hint5 = "Vocabulary practice hint 5: keep exact snapshot coordinates and source bytes";
+  const hint6 = "Vocabulary practice hint 6: keep exact snapshot coordinates and source bytes";
+  const hint7 = "Vocabulary practice hint 7: keep exact snapshot coordinates and source bytes";
+  const hint8 = "Vocabulary practice hint 8: keep exact snapshot coordinates and source bytes";
+  const hint9 = "Vocabulary practice hint 9: keep exact snapshot coordinates and source bytes";
+  const hint10 = "Vocabulary practice hint 10: keep exact snapshot coordinates and source bytes";
+  const hint11 = "Vocabulary practice hint 11: keep exact snapshot coordinates and source bytes";
+  const hint12 = "Vocabulary practice hint 12: keep exact snapshot coordinates and source bytes";
+  const hint13 = "Vocabulary practice hint 13: keep exact snapshot coordinates and source bytes";
+  const hint14 = "Vocabulary practice hint 14: keep exact snapshot coordinates and source bytes";
+  const hint15 = "Vocabulary practice hint 15: keep exact snapshot coordinates and source bytes";
+  const hint16 = "Vocabulary practice hint 16: keep exact snapshot coordinates and source bytes";
+  const hint17 = "Vocabulary practice hint 17: keep exact snapshot coordinates and source bytes";
+  const hint18 = "Vocabulary practice hint 18: keep exact snapshot coordinates and source bytes";
+  const hint19 = "Vocabulary practice hint 19: keep exact snapshot coordinates and source bytes";
+  const hint20 = "Vocabulary practice hint 20: keep exact snapshot coordinates and source bytes";
+  const hint21 = "Vocabulary practice hint 21: keep exact snapshot coordinates and source bytes";
+  const hint22 = "Vocabulary practice hint 22: keep exact snapshot coordinates and source bytes";
+  const hint23 = "Vocabulary practice hint 23: keep exact snapshot coordinates and source bytes";
+  const hint24 = "Vocabulary practice hint 24: keep exact snapshot coordinates and source bytes";
+  const hint25 = "Vocabulary practice hint 25: keep exact snapshot coordinates and source bytes";
+  const hint26 = "Vocabulary practice hint 26: keep exact snapshot coordinates and source bytes";
+  const hint27 = "Vocabulary practice hint 27: keep exact snapshot coordinates and source bytes";
+  const hint28 = "Vocabulary practice hint 28: keep exact snapshot coordinates and source bytes";
+  const hint29 = "Vocabulary practice hint 29: keep exact snapshot coordinates and source bytes";
+  const hint30 = "Vocabulary practice hint 30: keep exact snapshot coordinates and source bytes";
+  const hint31 = "Vocabulary practice hint 31: keep exact snapshot coordinates and source bytes";
+  const hint32 = "Vocabulary practice hint 32: keep exact snapshot coordinates and source bytes";
+  const hint33 = "Vocabulary practice hint 33: keep exact snapshot coordinates and source bytes";
+  const hint34 = "Vocabulary practice hint 34: keep exact snapshot coordinates and source bytes";
+  const hint35 = "Vocabulary practice hint 35: keep exact snapshot coordinates and source bytes";
+  return Math.min(100, Math.round(correct * 100 / attempts));
+}
+
+export function lateScore(correct: number, attempts: number): number {
+  if (attempts <= 0) return 0;
+  const hint0 = "Vocabulary practice hint 0: keep exact snapshot coordinates and source bytes";
+  const hint1 = "Vocabulary practice hint 1: keep exact snapshot coordinates and source bytes";
+  const hint2 = "Vocabulary practice hint 2: keep exact snapshot coordinates and source bytes";
+  const hint3 = "Vocabulary practice hint 3: keep exact snapshot coordinates and source bytes";
+  const hint4 = "Vocabulary practice hint 4: keep exact snapshot coordinates and source bytes";
+  const hint5 = "Vocabulary practice hint 5: keep exact snapshot coordinates and source bytes";
+  const hint6 = "Vocabulary practice hint 6: keep exact snapshot coordinates and source bytes";
+  const hint7 = "Vocabulary practice hint 7: keep exact snapshot coordinates and source bytes";
+  const hint8 = "Vocabulary practice hint 8: keep exact snapshot coordinates and source bytes";
+  const hint9 = "Vocabulary practice hint 9: keep exact snapshot coordinates and source bytes";
+  const hint10 = "Vocabulary practice hint 10: keep exact snapshot coordinates and source bytes";
+  const hint11 = "Vocabulary practice hint 11: keep exact snapshot coordinates and source bytes";
+  const hint12 = "Vocabulary practice hint 12: keep exact snapshot coordinates and source bytes";
+  const hint13 = "Vocabulary practice hint 13: keep exact snapshot coordinates and source bytes";
+  const hint14 = "Vocabulary practice hint 14: keep exact snapshot coordinates and source bytes";
+  const hint15 = "Vocabulary practice hint 15: keep exact snapshot coordinates and source bytes";
+  const hint16 = "Vocabulary practice hint 16: keep exact snapshot coordinates and source bytes";
+  const hint17 = "Vocabulary practice hint 17: keep exact snapshot coordinates and source bytes";
+  const hint18 = "Vocabulary practice hint 18: keep exact snapshot coordinates and source bytes";
+  const hint19 = "Vocabulary practice hint 19: keep exact snapshot coordinates and source bytes";
+  const hint20 = "Vocabulary practice hint 20: keep exact snapshot coordinates and source bytes";
+  const hint21 = "Vocabulary practice hint 21: keep exact snapshot coordinates and source bytes";
+  const hint22 = "Vocabulary practice hint 22: keep exact snapshot coordinates and source bytes";
+  const hint23 = "Vocabulary practice hint 23: keep exact snapshot coordinates and source bytes";
+  const hint24 = "Vocabulary practice hint 24: keep exact snapshot coordinates and source bytes";
+  const hint25 = "Vocabulary practice hint 25: keep exact snapshot coordinates and source bytes";
+  const hint26 = "Vocabulary practice hint 26: keep exact snapshot coordinates and source bytes";
+  const hint27 = "Vocabulary practice hint 27: keep exact snapshot coordinates and source bytes";
+  const hint28 = "Vocabulary practice hint 28: keep exact snapshot coordinates and source bytes";
+  const hint29 = "Vocabulary practice hint 29: keep exact snapshot coordinates and source bytes";
+  const hint30 = "Vocabulary practice hint 30: keep exact snapshot coordinates and source bytes";
+  const hint31 = "Vocabulary practice hint 31: keep exact snapshot coordinates and source bytes";
+  const hint32 = "Vocabulary practice hint 32: keep exact snapshot coordinates and source bytes";
+  const hint33 = "Vocabulary practice hint 33: keep exact snapshot coordinates and source bytes";
+  const hint34 = "Vocabulary practice hint 34: keep exact snapshot coordinates and source bytes";
+  const hint35 = "Vocabulary practice hint 35: keep exact snapshot coordinates and source bytes";
+  return Math.min(100, Math.round(correct * 100 / attempts));
+}
+
+export function left() { return "left sibling vocabulary owner"; } export function right() { return "right sibling vocabulary owner"; }
