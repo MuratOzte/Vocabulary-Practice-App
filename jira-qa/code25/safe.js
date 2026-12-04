@@ -1,1 +1,1 @@
-export function label(n) { return String(n); }
+export function label(count) { return String(count); }
