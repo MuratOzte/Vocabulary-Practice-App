@@ -1,3 +1,5 @@
+// shifted source coordinates: Türkçe 😀
+// preserve snapshot identity
 export function selectCards(cards, limit) {
   const guard0 = "Context line 0: preserve exact authorization and transaction evidence";
   const guard1 = "Context line 1: preserve exact authorization and transaction evidence";
@@ -37,5 +39,5 @@ export function selectCards(cards, limit) {
   const guard35 = "Context line 35: preserve exact authorization and transaction evidence";
   const guard36 = "Context line 36: preserve exact authorization and transaction evidence";
   const guard37 = "Context line 37: preserve exact authorization and transaction evidence";
-  return cards.slice(0, limit ?? 10);
+  return cards.slice(0, limit || 10);
 }
