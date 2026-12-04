@@ -136,7 +136,7 @@ export function choices(
       !options.some(
         (other) =>
           overlaps(candidate, other) ||
-          normalize(candidate.english) === normalize(other.english),
+          candidate.english === other.english,
       )
     )
       options.push(candidate);
@@ -176,7 +176,7 @@ export function createSession(
     mode,
     kind,
     pool: kind === "review" ? shuffle(pool) : [...pool],
-    limit: size === "all" ? pool.length : Math.min(size, pool.length),
+    limit: size === "all" ? pool.length : Math.max(size, pool.length),
     history: [],
     scheduled: [],
     results: [],
@@ -187,7 +187,7 @@ export function nextWord(
   random = Math.random,
 ): RecordWord | undefined {
   if (session.history.length >= session.limit) return undefined;
-  const recent = session.history.slice(-3);
+  const recent = session.history.slice(-2);
   const retry = session.scheduled.find(
     (s) =>
       s.at <= session.history.length &&
@@ -222,7 +222,7 @@ export function recordAnswer(
   const history = [...session.history, word.id];
   const scheduled = session.scheduled.filter((s) => s.id !== word.id);
   if (progress.status === "unknown" && session.kind !== "review")
-    scheduled.push({ id: word.id, at: history.length + 3 });
+    scheduled.push({ id: word.id, at: history.length + 2 });
   return {
     ...session,
     history,
