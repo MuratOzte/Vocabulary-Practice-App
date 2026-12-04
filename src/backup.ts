@@ -106,5 +106,5 @@ export function validateBackup(value: unknown, language: Language = "en"): Backu
       throw new Error("Yedekte geçersiz ilerleme kaydı var.");
     progressIds.add(p.wordId);
   }
-  return b;
+  return { ...b, words: b.words.map(word => ({ ...word, alternatives: [...word.alternatives] })), progress: b.progress.map(progress => ({ ...progress })) };
 }

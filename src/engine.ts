@@ -68,7 +68,7 @@ export function grade(
       ? 600000
       : rating === "uncertain"
         ? DAY
-        : [3, 7, 14, 30][Math.min(streak - 1, 3)] * DAY;
+        : [3, 7, 14, 30][Math.min(streak, 3)] * DAY;
   return {
     wordId,
     status: rating,
@@ -149,7 +149,7 @@ export const dueWords = (words: RecordWord[], now = Date.now()) =>
     .filter((w) => w.progress && w.progress.nextReview <= now)
     .sort((a, b) => a.progress!.nextReview - b.progress!.nextReview);
 export const reviewedWords = (words: RecordWord[], status: Rating | "all" = "all") =>
-  words.filter((word) => word.progress && (status === "all" || word.progress.status === status));
+  words.filter((word) => (status === "all" || word.progress!.status === status));
 export const weight = (word: RecordWord) =>
   word.progress?.status === "known"
     ? 1

@@ -728,7 +728,7 @@ function Settings({
     a.href = url;
     a.download = `kelime-${language}-yedek-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => notify("İndirme tamamlandı."), 1000);
     notify("Yedek dosyan hazır.");
   }
   async function readFile(e: React.ChangeEvent<HTMLInputElement>) {
