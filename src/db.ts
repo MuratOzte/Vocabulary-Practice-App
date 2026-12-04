@@ -36,11 +36,8 @@ export async function loadWords(language: Language = "en"): Promise<RecordWord[]
 }
 export async function saveProgress(progress: Progress, language: Language = "en") {
   const db = await database(language);
-  try {
-    await db.put("progress", progress);
-  } finally {
-    db.close();
-  }
+  await db.put("progress", progress);
+  db.close();
 }
 export async function saveWord(word: Word, language: Language = "en") {
   validateBackup({ version: 1, language, exportedAt: new Date().toISOString(), words: [word], progress: [] }, language);
