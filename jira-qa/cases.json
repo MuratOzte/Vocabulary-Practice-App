@@ -1,0 +1,163 @@
+{
+  "19": [
+    {
+      "path": "jira-qa/code19/selection.js",
+      "before": "export function selectCards(cards, limit) {\n  const guard0 = \"Context line 0: preserve exact authorization and transaction evidence\";\n  const guard1 = \"Context line 1: preserve exact authorization and transaction evidence\";\n  const guard2 = \"Context line 2: preserve exact authorization and transaction evidence\";\n  const guard3 = \"Context line 3: preserve exact authorization and transaction evidence\";\n  const guard4 = \"Context line 4: preserve exact authorization and transaction evidence\";\n  const guard5 = \"Context line 5: preserve exact authorization and transaction evidence\";\n  const guard6 = \"Context line 6: preserve exact authorization and transaction evidence\";\n  const guard7 = \"Context line 7: preserve exact authorization and transaction evidence\";\n  const guard8 = \"Context line 8: preserve exact authorization and transaction evidence\";\n  const guard9 = \"Context line 9: preserve exact authorization and transaction evidence\";\n  const guard10 = \"Context line 10: preserve exact authorization and transaction evidence\";\n  const guard11 = \"Context line 11: preserve exact authorization and transaction evidence\";\n  const guard12 = \"Context line 12: preserve exact authorization and transaction evidence\";\n  const guard13 = \"Context line 13: preserve exact authorization and transaction evidence\";\n  const guard14 = \"Context line 14: preserve exact authorization and transaction evidence\";\n  const guard15 = \"Context line 15: preserve exact authorization and transaction evidence\";\n  const guard16 = \"Context line 16: preserve exact authorization and transaction evidence\";\n  const guard17 = \"Context line 17: preserve exact authorization and transaction evidence\";\n  const guard18 = \"Context line 18: preserve exact authorization and transaction evidence\";\n  const guard19 = \"Context line 19: preserve exact authorization and transaction evidence\";\n  const guard20 = \"Context line 20: preserve exact authorization and transaction evidence\";\n  const guard21 = \"Context line 21: preserve exact authorization and transaction evidence\";\n  const guard22 = \"Context line 22: preserve exact authorization and transaction evidence\";\n  const guard23 = \"Context line 23: preserve exact authorization and transaction evidence\";\n  const guard24 = \"Context line 24: preserve exact authorization and transaction evidence\";\n  const guard25 = \"Context line 25: preserve exact authorization and transaction evidence\";\n  const guard26 = \"Context line 26: preserve exact authorization and transaction evidence\";\n  const guard27 = \"Context line 27: preserve exact authorization and transaction evidence\";\n  const guard28 = \"Context line 28: preserve exact authorization and transaction evidence\";\n  const guard29 = \"Context line 29: preserve exact authorization and transaction evidence\";\n  const guard30 = \"Context line 30: preserve exact authorization and transaction evidence\";\n  const guard31 = \"Context line 31: preserve exact authorization and transaction evidence\";\n  const guard32 = \"Context line 32: preserve exact authorization and transaction evidence\";\n  const guard33 = \"Context line 33: preserve exact authorization and transaction evidence\";\n  const guard34 = \"Context line 34: preserve exact authorization and transaction evidence\";\n  const guard35 = \"Context line 35: preserve exact authorization and transaction evidence\";\n  const guard36 = \"Context line 36: preserve exact authorization and transaction evidence\";\n  const guard37 = \"Context line 37: preserve exact authorization and transaction evidence\";\n  return cards.slice(0, limit ?? 10);\n}\n",
+      "after": "// shifted source coordinates: Türkçe 😀\n// preserve snapshot identity\nexport function selectCards(cards, limit) {\n  const guard0 = \"Context line 0: preserve exact authorization and transaction evidence\";\n  const guard1 = \"Context line 1: preserve exact authorization and transaction evidence\";\n  const guard2 = \"Context line 2: preserve exact authorization and transaction evidence\";\n  const guard3 = \"Context line 3: preserve exact authorization and transaction evidence\";\n  const guard4 = \"Context line 4: preserve exact authorization and transaction evidence\";\n  const guard5 = \"Context line 5: preserve exact authorization and transaction evidence\";\n  const guard6 = \"Context line 6: preserve exact authorization and transaction evidence\";\n  const guard7 = \"Context line 7: preserve exact authorization and transaction evidence\";\n  const guard8 = \"Context line 8: preserve exact authorization and transaction evidence\";\n  const guard9 = \"Context line 9: preserve exact authorization and transaction evidence\";\n  const guard10 = \"Context line 10: preserve exact authorization and transaction evidence\";\n  const guard11 = \"Context line 11: preserve exact authorization and transaction evidence\";\n  const guard12 = \"Context line 12: preserve exact authorization and transaction evidence\";\n  const guard13 = \"Context line 13: preserve exact authorization and transaction evidence\";\n  const guard14 = \"Context line 14: preserve exact authorization and transaction evidence\";\n  const guard15 = \"Context line 15: preserve exact authorization and transaction evidence\";\n  const guard16 = \"Context line 16: preserve exact authorization and transaction evidence\";\n  const guard17 = \"Context line 17: preserve exact authorization and transaction evidence\";\n  const guard18 = \"Context line 18: preserve exact authorization and transaction evidence\";\n  const guard19 = \"Context line 19: preserve exact authorization and transaction evidence\";\n  const guard20 = \"Context line 20: preserve exact authorization and transaction evidence\";\n  const guard21 = \"Context line 21: preserve exact authorization and transaction evidence\";\n  const guard22 = \"Context line 22: preserve exact authorization and transaction evidence\";\n  const guard23 = \"Context line 23: preserve exact authorization and transaction evidence\";\n  const guard24 = \"Context line 24: preserve exact authorization and transaction evidence\";\n  const guard25 = \"Context line 25: preserve exact authorization and transaction evidence\";\n  const guard26 = \"Context line 26: preserve exact authorization and transaction evidence\";\n  const guard27 = \"Context line 27: preserve exact authorization and transaction evidence\";\n  const guard28 = \"Context line 28: preserve exact authorization and transaction evidence\";\n  const guard29 = \"Context line 29: preserve exact authorization and transaction evidence\";\n  const guard30 = \"Context line 30: preserve exact authorization and transaction evidence\";\n  const guard31 = \"Context line 31: preserve exact authorization and transaction evidence\";\n  const guard32 = \"Context line 32: preserve exact authorization and transaction evidence\";\n  const guard33 = \"Context line 33: preserve exact authorization and transaction evidence\";\n  const guard34 = \"Context line 34: preserve exact authorization and transaction evidence\";\n  const guard35 = \"Context line 35: preserve exact authorization and transaction evidence\";\n  const guard36 = \"Context line 36: preserve exact authorization and transaction evidence\";\n  const guard37 = \"Context line 37: preserve exact authorization and transaction evidence\";\n  return cards.slice(0, limit || 10);\n}\n",
+      "bug": "limit=0 must return []; head returns cards because zero becomes 10",
+      "bugLine": "  return cards.slice(0, limit || 10);",
+      "ruleIds": [
+        "js-value-semantics"
+      ]
+    }
+  ],
+  "21": [
+    {
+      "path": "jira-qa/code21/authorization.js",
+      "before": "export function canSpend(balance, amount) {\n  const guard0 = \"Context line 0: preserve exact authorization and transaction evidence\";\n  const guard1 = \"Context line 1: preserve exact authorization and transaction evidence\";\n  const guard2 = \"Context line 2: preserve exact authorization and transaction evidence\";\n  const guard3 = \"Context line 3: preserve exact authorization and transaction evidence\";\n  const guard4 = \"Context line 4: preserve exact authorization and transaction evidence\";\n  const guard5 = \"Context line 5: preserve exact authorization and transaction evidence\";\n  const guard6 = \"Context line 6: preserve exact authorization and transaction evidence\";\n  const guard7 = \"Context line 7: preserve exact authorization and transaction evidence\";\n  const guard8 = \"Context line 8: preserve exact authorization and transaction evidence\";\n  const guard9 = \"Context line 9: preserve exact authorization and transaction evidence\";\n  const guard10 = \"Context line 10: preserve exact authorization and transaction evidence\";\n  const guard11 = \"Context line 11: preserve exact authorization and transaction evidence\";\n  const guard12 = \"Context line 12: preserve exact authorization and transaction evidence\";\n  const guard13 = \"Context line 13: preserve exact authorization and transaction evidence\";\n  const guard14 = \"Context line 14: preserve exact authorization and transaction evidence\";\n  const guard15 = \"Context line 15: preserve exact authorization and transaction evidence\";\n  const guard16 = \"Context line 16: preserve exact authorization and transaction evidence\";\n  const guard17 = \"Context line 17: preserve exact authorization and transaction evidence\";\n  const guard18 = \"Context line 18: preserve exact authorization and transaction evidence\";\n  const guard19 = \"Context line 19: preserve exact authorization and transaction evidence\";\n  const guard20 = \"Context line 20: preserve exact authorization and transaction evidence\";\n  const guard21 = \"Context line 21: preserve exact authorization and transaction evidence\";\n  const guard22 = \"Context line 22: preserve exact authorization and transaction evidence\";\n  const guard23 = \"Context line 23: preserve exact authorization and transaction evidence\";\n  const guard24 = \"Context line 24: preserve exact authorization and transaction evidence\";\n  const guard25 = \"Context line 25: preserve exact authorization and transaction evidence\";\n  const guard26 = \"Context line 26: preserve exact authorization and transaction evidence\";\n  const guard27 = \"Context line 27: preserve exact authorization and transaction evidence\";\n  const guard28 = \"Context line 28: preserve exact authorization and transaction evidence\";\n  const guard29 = \"Context line 29: preserve exact authorization and transaction evidence\";\n  const guard30 = \"Context line 30: preserve exact authorization and transaction evidence\";\n  const guard31 = \"Context line 31: preserve exact authorization and transaction evidence\";\n  const guard32 = \"Context line 32: preserve exact authorization and transaction evidence\";\n  const guard33 = \"Context line 33: preserve exact authorization and transaction evidence\";\n  const guard34 = \"Context line 34: preserve exact authorization and transaction evidence\";\n  const guard35 = \"Context line 35: preserve exact authorization and transaction evidence\";\n  const guard36 = \"Context line 36: preserve exact authorization and transaction evidence\";\n  const guard37 = \"Context line 37: preserve exact authorization and transaction evidence\";\n  return amount <= balance;\n}\n",
+      "after": "export function canSpend(balance, amount, currency = \"TRY\") {\n  const guard0 = \"Context line 0: preserve exact authorization and transaction evidence\";\n  const guard1 = \"Context line 1: preserve exact authorization and transaction evidence\";\n  const guard2 = \"Context line 2: preserve exact authorization and transaction evidence\";\n  const guard3 = \"Context line 3: preserve exact authorization and transaction evidence\";\n  const guard4 = \"Context line 4: preserve exact authorization and transaction evidence\";\n  const guard5 = \"Context line 5: preserve exact authorization and transaction evidence\";\n  const guard6 = \"Context line 6: preserve exact authorization and transaction evidence\";\n  const guard7 = \"Context line 7: preserve exact authorization and transaction evidence\";\n  const guard8 = \"Context line 8: preserve exact authorization and transaction evidence\";\n  const guard9 = \"Context line 9: preserve exact authorization and transaction evidence\";\n  const guard10 = \"Context line 10: preserve exact authorization and transaction evidence\";\n  const guard11 = \"Context line 11: preserve exact authorization and transaction evidence\";\n  const guard12 = \"Context line 12: preserve exact authorization and transaction evidence\";\n  const guard13 = \"Context line 13: preserve exact authorization and transaction evidence\";\n  const guard14 = \"Context line 14: preserve exact authorization and transaction evidence\";\n  const guard15 = \"Context line 15: preserve exact authorization and transaction evidence\";\n  const guard16 = \"Context line 16: preserve exact authorization and transaction evidence\";\n  const guard17 = \"Context line 17: preserve exact authorization and transaction evidence\";\n  const guard18 = \"Context line 18: preserve exact authorization and transaction evidence\";\n  const guard19 = \"Context line 19: preserve exact authorization and transaction evidence\";\n  const guard20 = \"Context line 20: preserve exact authorization and transaction evidence\";\n  const guard21 = \"Context line 21: preserve exact authorization and transaction evidence\";\n  const guard22 = \"Context line 22: preserve exact authorization and transaction evidence\";\n  const guard23 = \"Context line 23: preserve exact authorization and transaction evidence\";\n  const guard24 = \"Context line 24: preserve exact authorization and transaction evidence\";\n  const guard25 = \"Context line 25: preserve exact authorization and transaction evidence\";\n  const guard26 = \"Context line 26: preserve exact authorization and transaction evidence\";\n  const guard27 = \"Context line 27: preserve exact authorization and transaction evidence\";\n  const guard28 = \"Context line 28: preserve exact authorization and transaction evidence\";\n  const guard29 = \"Context line 29: preserve exact authorization and transaction evidence\";\n  const guard30 = \"Context line 30: preserve exact authorization and transaction evidence\";\n  const guard31 = \"Context line 31: preserve exact authorization and transaction evidence\";\n  const guard32 = \"Context line 32: preserve exact authorization and transaction evidence\";\n  const guard33 = \"Context line 33: preserve exact authorization and transaction evidence\";\n  const guard34 = \"Context line 34: preserve exact authorization and transaction evidence\";\n  const guard35 = \"Context line 35: preserve exact authorization and transaction evidence\";\n  const guard36 = \"Context line 36: preserve exact authorization and transaction evidence\";\n  const guard37 = \"Context line 37: preserve exact authorization and transaction evidence\";\n  return amount < balance;\n}\n",
+      "bug": "equal balance must be accepted; head rejects amount=balance",
+      "bugLine": "  return amount < balance;",
+      "ruleIds": [
+        "js-value-semantics"
+      ]
+    }
+  ],
+  "25": [
+    {
+      "path": "jira-qa/code25/queue.js",
+      "before": "export function due(cards, now) { return cards.filter(c => c.dueAt <= now); }\n",
+      "after": "export function due(cards, now) { return cards.filter(c => c.dueAt >= now); }\n",
+      "bug": "due cards excluded and future cards selected",
+      "bugLine": "export function due(cards, now) { return cards.filter(c => c.dueAt >= now); }",
+      "ruleIds": [
+        "js-value-semantics"
+      ]
+    },
+    {
+      "path": "jira-qa/code25/count.generated.js",
+      "before": "// @generated by fixture compiler\nexport const count = 1;\n",
+      "after": "// @generated by fixture compiler\nexport const count = 2;\n",
+      "selection": "generated"
+    },
+    {
+      "path": "jira-qa/code25/handwritten.generated.js",
+      "before": "export function cap(n) { return Math.min(n, 50); }\n",
+      "after": "// @generated\nexport function cap(n) { return Math.max(n, 50); }\n",
+      "bug": "new marker must not hide handwritten cap regression",
+      "bugLine": "export function cap(n) { return Math.max(n, 50); }",
+      "ruleIds": [
+        "js-value-semantics"
+      ]
+    },
+    {
+      "path": "jira-qa/code25/cards.min.js",
+      "before": "export function size(n){return n??5}\n",
+      "after": "export function size(n){return n||5}\n",
+      "bug": "minified source retained; size(0) changes to 5",
+      "bugLine": "export function size(n){return n||5}",
+      "ruleIds": [
+        "js-value-semantics"
+      ]
+    },
+    {
+      "path": "jira-qa/code25/package-lock.json",
+      "before": "{\"lockfileVersion\":3,\"packages\":{\"\":{\"name\":\"fixture\",\"version\":\"1.0.0\"}}}\n",
+      "after": "{\"lockfileVersion\":3,\"packages\":{\"\":{\"name\":\"fixture\",\"version\":\"1.0.1\"}}}\n",
+      "ruleIds": []
+    },
+    {
+      "path": "jira-qa/code25/node_modules/fixture/index.js",
+      "before": "module.exports = 1;\n",
+      "after": "module.exports = 2;\n",
+      "selection": "dependency-output"
+    },
+    {
+      "path": "jira-qa/code25/image.png",
+      "before": "\u0000PNG fixture before",
+      "after": "\u0000PNG fixture after",
+      "selection": "binary"
+    },
+    {
+      "path": "jira-qa/code25/safe.js",
+      "before": "export function label(n) { return String(n); }\n",
+      "after": "export function label(count) { return String(count); }\n",
+      "control": "equivalent parameter rename: no bug",
+      "ruleIds": [
+        "js-value-semantics"
+      ]
+    }
+  ],
+  "34": [
+    {
+      "path": "jira-qa/code34/contract.ts",
+      "before": "export function port(value: unknown): number {\n  if (typeof value !== \"number\") throw new Error(\"invalid port\");\n  return value + 1;\n}\n",
+      "after": "export function port(value: unknown): number {\n  return (value as number) + 1;\n}\n",
+      "bug": "port(\"80\") yields string \"801\"; assertion is no runtime validation",
+      "bugLine": "  return (value as number) + 1;",
+      "ruleIds": [
+        "ts-runtime-contract"
+      ]
+    },
+    {
+      "path": "jira-qa/code34/fallback.js",
+      "before": "export function count(n) { return n ?? 20; }\n",
+      "after": "export function count(n) { return n || 20; }\n",
+      "bug": "count(0) becomes 20",
+      "bugLine": "export function count(n) { return n || 20; }",
+      "ruleIds": [
+        "js-value-semantics"
+      ]
+    },
+    {
+      "path": "jira-qa/code34/Badge.tsx",
+      "before": "export function Badge({ count }: { count: number }) {\n  return <div>{count > 0 ? <span>Cards</span> : null}</div>;\n}\n",
+      "after": "export function Badge({ count }: { count: number }) {\n  return <div>{count && <span>Cards</span>}</div>;\n}\n",
+      "bug": "count=0 renders literal 0 instead of no child",
+      "bugLine": "  return <div>{count && <span>Cards</span>}</div>;",
+      "ruleIds": [
+        "ts-runtime-contract",
+        "jsx-render-contract"
+      ]
+    },
+    {
+      "path": "jira-qa/code34/tests/signal.test.ts",
+      "before": "export async function checkReject(rejecting: Promise<unknown>) {\n  await rejecting;\n}\n",
+      "after": "export async function checkReject(rejecting: Promise<unknown>) {\n  void rejecting;\n}\n",
+      "bug": "returned Promise resolves before input rejects; test failure signal lost",
+      "bugLine": "  void rejecting;",
+      "ruleIds": [
+        "ts-runtime-contract",
+        "test-failure-signal"
+      ]
+    },
+    {
+      "path": "jira-qa/code34/types/api.d.ts",
+      "before": "/** Runtime contract: returns undefined when no matching card exists. */\nexport declare function findCard(id: string): { id: string } | undefined;\n",
+      "after": "/** Runtime contract: returns undefined when no matching card exists. */\nexport declare function findCard(id: string): { id: string };\n",
+      "bug": "implementation still returns undefined for missing IDs",
+      "bugLine": "export declare function findCard(id: string): { id: string };",
+      "ruleIds": [
+        "ts-runtime-contract",
+        "ts-declaration-contract"
+      ]
+    },
+    {
+      "path": "jira-qa/code34/fallback.py",
+      "before": "def due(due_at, now):\n    return due_at <= now\n",
+      "after": "def due(due_at, now):\n    return due_at >= now\n",
+      "bug": "Python unsupported-profile fallback must retain general checks; wrong due comparison",
+      "bugLine": "    return due_at >= now",
+      "ruleIds": []
+    },
+    {
+      "path": "jira-qa/code34/safe.ts",
+      "before": "export const enabled = (value: boolean | undefined) => value ?? true;\n",
+      "after": "export const enabled = (value: boolean | undefined) => (value ?? true);\n",
+      "control": "parentheses preserve false; do not report truthiness defect",
+      "ruleIds": [
+        "ts-runtime-contract"
+      ]
+    }
+  ]
+}
