@@ -1,4 +1,4 @@
-export function canSpend(balance, amount) {
+export function canSpend(balance, amount, currency = "TRY") {
   const guard0 = "Context line 0: preserve exact authorization and transaction evidence";
   const guard1 = "Context line 1: preserve exact authorization and transaction evidence";
   const guard2 = "Context line 2: preserve exact authorization and transaction evidence";
@@ -37,5 +37,5 @@ export function canSpend(balance, amount) {
   const guard35 = "Context line 35: preserve exact authorization and transaction evidence";
   const guard36 = "Context line 36: preserve exact authorization and transaction evidence";
   const guard37 = "Context line 37: preserve exact authorization and transaction evidence";
-  return amount <= balance;
+  return amount < balance;
 }
