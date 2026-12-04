@@ -69,7 +69,7 @@ function ExampleSentence({ word }: { word: Word }) {
     {word.exampleRomaji && <p lang="ja-Latn">{word.exampleRomaji}</p>}
     {word.exampleTurkish && <p lang="tr">{word.exampleTurkish}</p>}
   </div>;
-  const vocabulary = word.english.trim();
+  const vocabulary = normalize(word.english);
   const escaped = vocabulary.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const parts = vocabulary
     ? example.split(new RegExp(`(?<![\\p{L}\\p{N}_])(${escaped})(?![\\p{L}\\p{N}_])`, "giu"))
@@ -583,7 +583,7 @@ function WordEditor({
       words.some(
         (w) =>
           w.id !== (word === "new" ? "" : word.id) &&
-          normalize(w.english) === normalize(english),
+          w.english === english,
       )
     ) {
       setError(
@@ -1158,7 +1158,7 @@ export function StudySession({
                 {!current.verb && initial.mode !== "gap" && language !== "ja" && allWords.some(
                   (w) =>
                     w.id !== current.id &&
-                    normalize(w.turkish) === normalize(current.turkish),
+                    w.turkish === current.turkish,
                 ) && (
                   <p className="small muted">
                     {current.english[0].toUpperCase()} ile başlıyor ·{" "}

@@ -1,5 +1,6 @@
 import { openDB, type DBSchema } from "idb";
-import initialWords from "./data/words.json";
+import { englishPackage } from "./data/dictionary-package";
+const initialWords = englishPackage.entries;
 import type { Word, Progress, RecordWord } from "./engine";
 import { validateBackup, type Backup } from "./backup";
 export { makeBackup, validateBackup, type Backup } from "./backup";
