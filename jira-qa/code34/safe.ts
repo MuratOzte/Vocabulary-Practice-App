@@ -1,1 +1,1 @@
-export const enabled = (value: boolean | undefined) => value ?? true;
+export const enabled = (value: boolean | undefined) => (value ?? true);
