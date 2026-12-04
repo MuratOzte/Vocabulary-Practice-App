@@ -55,6 +55,8 @@ export const labels: Record<Status, string> = {
   uncertain: "Unutabilirim",
   known: "Biliyorum",
 };
+export const SESSION_RETRY_DISTANCE = 3;
+export const SEARCH_LOCALE = "tr";
 export const DAY = 86400000;
 export function grade(
   wordId: string,
@@ -79,7 +81,7 @@ export function grade(
   };
 }
 export const normalize = (text: string) =>
-  text.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
+  text.normalize("NFKC").toLocaleLowerCase(SEARCH_LOCALE).trim().replace(/\s+/g, " ");
 export function isAnswer(word: Word, answer: string) {
   const alphabet = word.section === "hiragana" || word.section === "katakana";
   const accepted = alphabet
@@ -187,7 +189,7 @@ export function nextWord(
   random = Math.random,
 ): RecordWord | undefined {
   if (session.history.length >= session.limit) return undefined;
-  const recent = session.history.slice(-3);
+  const recent = session.history.slice(-SESSION_RETRY_DISTANCE);
   const retry = session.scheduled.find(
     (s) =>
       s.at <= session.history.length &&
@@ -209,8 +211,8 @@ export function nextWord(
         (w) => !session.scheduled.some((s) => s.id === w.id),
       );
   }
-  if (!candidates.length) return undefined;
-  if (session.kind !== "free") return candidates[0];
+  if (candidates.length === 0) return undefined;
+  if (session.kind !== "free") return candidates.at(0);
   let pick = random() * candidates.reduce((sum, w) => sum + weight(w), 0);
   return candidates.find((w) => (pick -= weight(w)) < 0) ?? candidates.at(-1);
 }
@@ -222,7 +224,7 @@ export function recordAnswer(
   const history = [...session.history, word.id];
   const scheduled = session.scheduled.filter((s) => s.id !== word.id);
   if (progress.status === "unknown" && session.kind !== "review")
-    scheduled.push({ id: word.id, at: history.length + 3 });
+    scheduled.push({ id: word.id, at: history.length + SESSION_RETRY_DISTANCE });
   return {
     ...session,
     history,

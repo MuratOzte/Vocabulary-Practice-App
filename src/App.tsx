@@ -69,7 +69,7 @@ function ExampleSentence({ word }: { word: Word }) {
     {word.exampleRomaji && <p lang="ja-Latn">{word.exampleRomaji}</p>}
     {word.exampleTurkish && <p lang="tr">{word.exampleTurkish}</p>}
   </div>;
-  const vocabulary = word.english.trim();
+  const vocabulary = word.english.normalize("NFKC").trim();
   const escaped = vocabulary.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const parts = vocabulary
     ? example.split(new RegExp(`(?<![\\p{L}\\p{N}_])(${escaped})(?![\\p{L}\\p{N}_])`, "giu"))
