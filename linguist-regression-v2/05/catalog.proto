@@ -1,0 +1,5 @@
+syntax = "proto3";
+package qommity.acceptance;
+message Catalog {
+  string name = 1;
+}
