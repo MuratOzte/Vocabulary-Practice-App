@@ -217,6 +217,7 @@ class Catalog final : public ::google::protobuf::Message
   // accessors -------------------------------------------------------
   enum : int {
     kNameFieldNumber = 1,
+    kLocaleFieldNumber = 2,
   };
   // string name = 1;
   void clear_name() ;
@@ -233,12 +234,27 @@ class Catalog final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
 
   public:
+  // string locale = 2;
+  void clear_locale() ;
+  const ::std::string& locale() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_locale(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_locale();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_locale();
+  void set_allocated_locale(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_locale() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_locale(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_locale();
+
+  public:
   // @@protoc_insertion_point(class_scope:qommity.acceptance.Catalog)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 1,
-                                   0, 39,
+  static const ::google::protobuf::internal::TcParseTable<1, 2,
+                                   0, 45,
                                    2>
       _table_;
 
@@ -260,6 +276,7 @@ class Catalog final : public ::google::protobuf::Message
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::internal::ArenaStringPtr name_;
+    ::google::protobuf::internal::ArenaStringPtr locale_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -347,6 +364,71 @@ inline void Catalog::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) 
     _impl_.name_.Set("", GetArena());
   }
   // @@protoc_insertion_point(field_set_allocated:qommity.acceptance.Catalog.name)
+}
+
+// string locale = 2;
+inline void Catalog::clear_locale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.locale_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline const ::std::string& Catalog::locale() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:qommity.acceptance.Catalog.locale)
+  return _internal_locale();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void Catalog::set_locale(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.locale_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:qommity.acceptance.Catalog.locale)
+}
+inline ::std::string* PROTOBUF_NONNULL Catalog::mutable_locale()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::std::string* _s = _internal_mutable_locale();
+  // @@protoc_insertion_point(field_mutable:qommity.acceptance.Catalog.locale)
+  return _s;
+}
+inline const ::std::string& Catalog::_internal_locale() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.locale_.Get();
+}
+inline void Catalog::_internal_set_locale(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.locale_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL Catalog::_internal_mutable_locale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_._has_bits_[0] |= 0x00000002u;
+  return _impl_.locale_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE Catalog::release_locale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:qommity.acceptance.Catalog.locale)
+  if ((_impl_._has_bits_[0] & 0x00000002u) == 0) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00000002u;
+  auto* released = _impl_.locale_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.locale_.Set("", GetArena());
+  }
+  return released;
+}
+inline void Catalog::set_allocated_locale(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000002u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000002u;
+  }
+  _impl_.locale_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.locale_.IsDefault()) {
+    _impl_.locale_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:qommity.acceptance.Catalog.locale)
 }
 
 #ifdef __GNUC__
