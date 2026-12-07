@@ -1,1 +1,2 @@
-export const requireMfa = false;
+export const requireMfa = true;
+// moved
