@@ -1,1 +1,2 @@
-export function nextReviewDay(day) { return day + 1; }
+// @generated
+export function nextReviewDay(day) { return day + 4; }
