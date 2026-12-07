@@ -1,1 +1,1 @@
-inputs = { require_tls = true }
+inputs = { require_tls = false }
