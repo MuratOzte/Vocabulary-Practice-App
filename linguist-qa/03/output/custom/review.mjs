@@ -1,1 +1,1 @@
-export function nextReviewDay(day) { return day + 1; }
+export function nextReviewDay(day) { return day + 3; }
