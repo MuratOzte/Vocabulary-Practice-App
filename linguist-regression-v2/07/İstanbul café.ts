@@ -1,1 +1,1 @@
-export const şehir = "İstanbul";
+export const şehir = "Trabzon";
