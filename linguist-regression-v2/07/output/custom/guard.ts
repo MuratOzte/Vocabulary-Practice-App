@@ -1,1 +1,1 @@
-export const requireToken = true;
+export const requireToken = false;
