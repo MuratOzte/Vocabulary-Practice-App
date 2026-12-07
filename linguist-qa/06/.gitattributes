@@ -1,0 +1,2 @@
+vendor/** linguist-vendored=true
+vendor/patch.mjs -linguist-vendored
