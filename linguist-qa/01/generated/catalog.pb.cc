@@ -32,6 +32,9 @@ inline constexpr Catalog::Impl_::Impl_(
       : _cached_size_{0},
         name_(
             &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        locale_(
+            &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()) {}
 
 template <typename>
@@ -64,9 +67,11 @@ const ::uint32_t
         protodesc_cold) = {
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::qommity::acceptance::Catalog, _impl_._has_bits_),
-        4, // hasbit index offset
+        5, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::qommity::acceptance::Catalog, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::qommity::acceptance::Catalog, _impl_.locale_),
         0,
+        1,
 };
 
 static const ::_pbi::MigrationSchema
@@ -78,14 +83,15 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
 };
 const char descriptor_table_protodef_catalog_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\rcatalog.proto\022\022qommity.acceptance\"\027\n\007C"
-    "atalog\022\014\n\004name\030\001 \001(\tb\006proto3"
+    "\n\rcatalog.proto\022\022qommity.acceptance\"\'\n\007C"
+    "atalog\022\014\n\004name\030\001 \001(\t\022\016\n\006locale\030\002 \001(\tb\006pr"
+    "oto3"
 };
 static ::absl::once_flag descriptor_table_catalog_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_catalog_2eproto = {
     false,
     false,
-    68,
+    84,
     descriptor_table_protodef_catalog_2eproto,
     "catalog.proto",
     &descriptor_table_catalog_2eproto_once,
@@ -125,7 +131,8 @@ PROTOBUF_NDEBUG_INLINE Catalog::Impl_::Impl_(
     const ::qommity::acceptance::Catalog& from_msg)
       : _has_bits_{from._has_bits_},
         _cached_size_{0},
-        name_(arena, from.name_) {}
+        name_(arena, from.name_),
+        locale_(arena, from.locale_) {}
 
 Catalog::Catalog(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -147,7 +154,8 @@ PROTOBUF_NDEBUG_INLINE Catalog::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
       : _cached_size_{0},
-        name_(arena) {}
+        name_(arena),
+        locale_(arena) {}
 
 inline void Catalog::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -161,6 +169,7 @@ inline void Catalog::SharedDtor(MessageLite& self) {
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.name_.Destroy();
+  this_._impl_.locale_.Destroy();
   this_._impl_.~Impl_();
 }
 
@@ -207,16 +216,16 @@ Catalog::GetClassData() const {
   return Catalog_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<0, 1, 0, 39, 2>
+const ::_pbi::TcParseTable<1, 2, 0, 45, 2>
 Catalog::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Catalog, _impl_._has_bits_),
     0, // no _extensions_
-    1, 0,  // max_field_number, fast_idx_mask
+    2, 8,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967294,  // skipmap
+    4294967292,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    1,  // num_field_entries
+    2,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     Catalog_class_data_.base(),
@@ -226,6 +235,9 @@ Catalog::_table_ = {
     ::_pbi::TcParser::GetTable<::qommity::acceptance::Catalog>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
+    // string locale = 2;
+    {::_pbi::TcParser::FastUS1,
+     {18, 1, 0, PROTOBUF_FIELD_OFFSET(Catalog, _impl_.locale_)}},
     // string name = 1;
     {::_pbi::TcParser::FastUS1,
      {10, 0, 0, PROTOBUF_FIELD_OFFSET(Catalog, _impl_.name_)}},
@@ -235,12 +247,16 @@ Catalog::_table_ = {
     // string name = 1;
     {PROTOBUF_FIELD_OFFSET(Catalog, _impl_.name_), _Internal::kHasBitsOffset + 0, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string locale = 2;
+    {PROTOBUF_FIELD_OFFSET(Catalog, _impl_.locale_), _Internal::kHasBitsOffset + 1, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
   {{
-    "\32\4\0\0\0\0\0\0"
+    "\32\4\6\0\0\0\0\0"
     "qommity.acceptance.Catalog"
     "name"
+    "locale"
   }},
 };
 PROTOBUF_NOINLINE void Catalog::Clear() {
@@ -251,8 +267,13 @@ PROTOBUF_NOINLINE void Catalog::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if ((cached_has_bits & 0x00000001u) != 0) {
-    _impl_.name_.ClearNonDefaultToEmpty();
+  if ((cached_has_bits & 0x00000003u) != 0) {
+    if ((cached_has_bits & 0x00000001u) != 0) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+    if ((cached_has_bits & 0x00000002u) != 0) {
+      _impl_.locale_.ClearNonDefaultToEmpty();
+    }
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -283,6 +304,16 @@ PROTOBUF_NOINLINE void Catalog::Clear() {
     }
   }
 
+  // string locale = 2;
+  if ((this_._impl_._has_bits_[0] & 0x00000002u) != 0) {
+    if (!this_._internal_locale().empty()) {
+      const ::std::string& _s = this_._internal_locale();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "qommity.acceptance.Catalog.locale");
+      target = stream->WriteStringMaybeAliased(2, _s, target);
+    }
+  }
+
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -306,13 +337,21 @@ PROTOBUF_NOINLINE void Catalog::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void)cached_has_bits;
 
-   {
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if ((cached_has_bits & 0x00000003u) != 0) {
     // string name = 1;
-    cached_has_bits = this_._impl_._has_bits_[0];
     if ((cached_has_bits & 0x00000001u) != 0) {
       if (!this_._internal_name().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                         this_._internal_name());
+      }
+    }
+    // string locale = 2;
+    if ((cached_has_bits & 0x00000002u) != 0) {
+      if (!this_._internal_locale().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_locale());
       }
     }
   }
@@ -329,12 +368,23 @@ void Catalog::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google:
   (void) cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if ((cached_has_bits & 0x00000001u) != 0) {
-    if (!from._internal_name().empty()) {
-      _this->_internal_set_name(from._internal_name());
-    } else {
-      if (_this->_impl_.name_.IsDefault()) {
-        _this->_internal_set_name("");
+  if ((cached_has_bits & 0x00000003u) != 0) {
+    if ((cached_has_bits & 0x00000001u) != 0) {
+      if (!from._internal_name().empty()) {
+        _this->_internal_set_name(from._internal_name());
+      } else {
+        if (_this->_impl_.name_.IsDefault()) {
+          _this->_internal_set_name("");
+        }
+      }
+    }
+    if ((cached_has_bits & 0x00000002u) != 0) {
+      if (!from._internal_locale().empty()) {
+        _this->_internal_set_locale(from._internal_locale());
+      } else {
+        if (_this->_impl_.locale_.IsDefault()) {
+          _this->_internal_set_locale("");
+        }
       }
     }
   }
@@ -357,6 +407,7 @@ void Catalog::InternalSwap(Catalog* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.locale_, &other->_impl_.locale_, arena);
 }
 
 ::google::protobuf::Metadata Catalog::GetMetadata() const {

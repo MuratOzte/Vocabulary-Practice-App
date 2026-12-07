@@ -5,7 +5,7 @@
 require 'google/protobuf'
 
 
-descriptor_data = "\n\rcatalog.proto\x12\x12qommity.acceptance\"\x17\n\x07\x43\x61talog\x12\x0c\n\x04name\x18\x01 \x01(\tb\x06proto3"
+descriptor_data = "\n\rcatalog.proto\x12\x12qommity.acceptance\"\'\n\x07\x43\x61talog\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0e\n\x06locale\x18\x02 \x01(\tb\x06proto3"
 
 pool = ::Google::Protobuf::DescriptorPool.generated_pool
 pool.add_serialized_file(descriptor_data)
