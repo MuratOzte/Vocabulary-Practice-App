@@ -24,12 +24,12 @@ namespace Qommity.Acceptance {
     static CatalogReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "Cg1jYXRhbG9nLnByb3RvEhJxb21taXR5LmFjY2VwdGFuY2UiFwoHQ2F0YWxv",
-            "ZxIMCgRuYW1lGAEgASgJYgZwcm90bzM="));
+            "Cg1jYXRhbG9nLnByb3RvEhJxb21taXR5LmFjY2VwdGFuY2UiJwoHQ2F0YWxv",
+            "ZxIMCgRuYW1lGAEgASgJEg4KBmxvY2FsZRgCIAEoCWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Qommity.Acceptance.Catalog), global::Qommity.Acceptance.Catalog.Parser, new[]{ "Name" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Qommity.Acceptance.Catalog), global::Qommity.Acceptance.Catalog.Parser, new[]{ "Name", "Locale" }, null, null, null, null)
           }));
     }
     #endregion
@@ -72,6 +72,7 @@ namespace Qommity.Acceptance {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public Catalog(Catalog other) : this() {
       name_ = other.name_;
+      locale_ = other.locale_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -93,6 +94,18 @@ namespace Qommity.Acceptance {
       }
     }
 
+    /// <summary>Field number for the "locale" field.</summary>
+    public const int LocaleFieldNumber = 2;
+    private string locale_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Locale {
+      get { return locale_; }
+      set {
+        locale_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -109,6 +122,7 @@ namespace Qommity.Acceptance {
         return true;
       }
       if (Name != other.Name) return false;
+      if (Locale != other.Locale) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -117,6 +131,7 @@ namespace Qommity.Acceptance {
     public override int GetHashCode() {
       int hash = 1;
       if (Name.Length != 0) hash ^= Name.GetHashCode();
+      if (Locale.Length != 0) hash ^= Locale.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -139,6 +154,10 @@ namespace Qommity.Acceptance {
         output.WriteRawTag(10);
         output.WriteString(Name);
       }
+      if (Locale.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(Locale);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -153,6 +172,10 @@ namespace Qommity.Acceptance {
         output.WriteRawTag(10);
         output.WriteString(Name);
       }
+      if (Locale.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(Locale);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -165,6 +188,9 @@ namespace Qommity.Acceptance {
       int size = 0;
       if (Name.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
+      }
+      if (Locale.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Locale);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -180,6 +206,9 @@ namespace Qommity.Acceptance {
       }
       if (other.Name.Length != 0) {
         Name = other.Name;
+      }
+      if (other.Locale.Length != 0) {
+        Locale = other.Locale;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -204,6 +233,10 @@ namespace Qommity.Acceptance {
             Name = input.ReadString();
             break;
           }
+          case 18: {
+            Locale = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -225,6 +258,10 @@ namespace Qommity.Acceptance {
             break;
           case 10: {
             Name = input.ReadString();
+            break;
+          }
+          case 18: {
+            Locale = input.ReadString();
             break;
           }
         }
