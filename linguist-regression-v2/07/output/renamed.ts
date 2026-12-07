@@ -1,1 +1,2 @@
-export const guarded = false;
+export const guarded = true;
+// moved
