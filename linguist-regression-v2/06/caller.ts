@@ -1,2 +1,2 @@
-import { fetchTotal } from "./barrel";
-export const next = () => fetchTotal().total + 1;
+import { loadTotal as readTotal } from "./barrel";
+export const next = () => readTotal().total + 1;

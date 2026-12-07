@@ -1,2 +1,2 @@
-export interface Result { total: number }
-export const fetchTotal = (): Result => ({total: 10});
+export interface Result { total: string }
+export const fetchTotal = (): Result => ({total: "10"});
