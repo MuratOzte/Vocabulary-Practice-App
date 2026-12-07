@@ -1,1 +1,1 @@
-export const fetchTotal = () => 3;
+export const fetchTotal = () => 4;

@@ -1,1 +1,1 @@
-export { fetchTotal } from "./client";
+export { fetchTotal as loadTotal } from "./client";
