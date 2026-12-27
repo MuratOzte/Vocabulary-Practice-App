@@ -28,6 +28,12 @@ Kayıtlar tarayıcıya ve site adresine özeldir; farklı cihazlara otomatik akt
 
 Yedek yüklemede en fazla 10 MB JSON dosyası kabul edilir. `src/backup.ts` dosya boyutunu, JSON biçimini, dil bilgisini ve kelime/ilerleme şemasını kontrol eder. Ayarlar ekranı geçerli yedeği onay için gösterir; `src/db.ts` geri yüklemeden önce şemayı yeniden kontrol eder ve verileri tek IndexedDB işlemiyle değiştirir. Geçersiz dosyalar mevcut kayıtları değiştirmez.
 
+## Türkçe → İngilizce kartlar
+
+İngilizce sayfasında **Mod seç → Türkçe → İngilizce kartlar** bölümünde günlük kullanımdan 1.000 kelime ve kısa ifade bulunur. Kartın önünde Türkçe kelime ve örnek cümle, arkasında İngilizce kelime ve aynı cümlenin çevirisi yer alır. Oturum başına 10, 20 veya tüm kartlar seçilebilir.
+
+**Hatırlayamadım** ve **Unutabilirim** olarak işaretlenen kartlar **Hatırlayamadıklarım** listesine girer. Buradan tek tek açılabilir veya ayrı bir oturumda tekrar edilebilir. **Hatırladım** olarak işaretlenen kart listeden çıkar. İlerleme site adresine ve tarayıcıya özel `kelime-translation-local` IndexedDB veritabanında saklanır. Ayarlar'daki kelime yedeği bu kartların ilerlemesini kapsamaz.
+
 ## İngilizce kalıplar ve edatlar
 
 İngilizce sayfasında mod seçicisindeki **Kalıplar · Edatlar** ayrı bir çalışma alanıdır. Mevcut kelime koleksiyonu ve kelime kartlarının yönü korunur. Yedi kategoride 515 kalıp bulunur; A1–B2 seviyesi, kategori ve öğrenilme durumuyla filtrelenebilir. Yeni kalıplar, günlük tekrar veya serbest pratik seçilebilir.
