@@ -932,6 +932,13 @@ export function StudySession({
     word: RecordWord;
     rating: Rating;
   } | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const continueRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!turkishFirst || initial.mode !== "write" || busy || pending || confirmExit) return;
+    if (feedback) continueRef.current?.focus();
+    else if (current) inputRef.current?.focus();
+  }, [turkishFirst, initial.mode, busy, pending, confirmExit, feedback, current]);
   const lock = useRef(false);
   const finished = initial.mode === "match" ? batch.length === 0 : !current;
   const count = session.history.length;
@@ -1184,6 +1191,7 @@ export function StudySession({
               <label className="field">
                 {current.verb ? "İkinci hâli · V2" : initial.mode === "gap" ? "Eksik kelime" : isAlphabet(current) ? "Kana karakteri" : `${languageName} karşılığı${language === "ja" ? " veya romaji" : ""}`}
                 <input
+                  ref={inputRef}
                   aria-label={current.verb ? "Fiilin ikinci hâli" : initial.mode === "gap" ? "Eksik kelime cevabın" : `${languageName} cevabın`}
                   placeholder={current.verb ? "Geçmiş zaman hâlini yaz…" : initial.mode === "gap" ? "Eksik kelimeyi yaz…" : isAlphabet(current) ? "Kana karakterini yaz…" : language === "ja" ? "Japonca veya romaji yaz…" : "Kelimeyi buraya yaz…"}
                   value={input}
@@ -1291,6 +1299,7 @@ export function StudySession({
               </div>
               <button
                 className="primary"
+                ref={continueRef}
                 onClick={() => applyNext(sessionRef.current)}
               >
                 Devam <ArrowRight size={17} />
