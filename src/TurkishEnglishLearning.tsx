@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
+import { translationVerbs } from "./data/translation-verbs";
 import { StudySession } from "./App";
 import { createSession, type RecordWord, type Session } from "./engine";
 import { loadTranslationCards, saveTranslationProgress } from "./translation-db";
 
-export default function TurkishEnglishLearning({ onSessionChange }: { onSessionChange: (active: boolean) => void }) {
+export default function TurkishEnglishLearning({ verbs = false, onSessionChange }: { verbs?: boolean; onSessionChange: (active: boolean) => void }) {
+  const [mode, setMode] = useState<"write" | "cards">(verbs ? "write" : "cards");
   const [cards, setCards] = useState<RecordWord[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
@@ -14,7 +16,7 @@ export default function TurkishEnglishLearning({ onSessionChange }: { onSessionC
   async function load() {
     setLoadError(false);
     try {
-      setCards(await loadTranslationCards());
+      setCards(await loadTranslationCards(verbs ? translationVerbs : undefined));
     } catch {
       setLoadError(true);
     }
@@ -34,7 +36,7 @@ export default function TurkishEnglishLearning({ onSessionChange }: { onSessionC
 
   function start(pool: RecordWord[], kind: Session["kind"]) {
     setShowSaved(false);
-    setSession(createSession("cards", kind, pool, size));
+    setSession(createSession(mode, kind, pool, size));
     onSessionChange(true);
   }
 
@@ -59,9 +61,14 @@ export default function TurkishEnglishLearning({ onSessionChange }: { onSessionC
     <main className="main">
       <section className="simple-study translation-study" aria-labelledby="translation-title">
         <div className="simple-mode-intro">
-          <h1 id="translation-title">Türkçe → İngilizce kartlar</h1>
-          <p className="muted">{cards.length.toLocaleString("tr")} kelimeyi cümle içinde çalış. İngilizce kelimeyi ve cümleyi görmek için kartı çevir.</p>
+          <h1 id="translation-title">{verbs ? "Fiiller · Türkçe → İngilizce" : "Türkçe → İngilizce kartlar"}</h1>
+          {verbs ? <p className="muted">{cards.length} fiili örnek cümlelerle çalış. Cümle geçmiş zamanda olsa bile fiilin yalın hâlini hatırla.</p>
+            : <p className="muted">{cards.length.toLocaleString("tr")} kelimeyi cümle içinde çalış. İngilizce kelimeyi ve cümleyi görmek için kartı çevir.</p>}
         </div>
+        {verbs && <div className="segment phrase-modes" role="group" aria-label="Fiil çalışma şekli">
+          <button className={mode === "write" ? "selected" : ""} aria-pressed={mode === "write"} onClick={() => setMode("write")}>İngilizcesini yaz</button>
+          <button className={mode === "cards" ? "selected" : ""} aria-pressed={mode === "cards"} onClick={() => setMode("cards")}>Ezber kartları</button>
+        </div>}
         <div className="study-options">
           <label>Oturum uzunluğu
             <select value={size} onChange={event => setSize(event.target.value === "all" ? "all" : Number(event.target.value))}>
@@ -78,7 +85,8 @@ export default function TurkishEnglishLearning({ onSessionChange }: { onSessionC
 
         <section className="translation-saved" aria-labelledby="saved-translation-title">
           <h2 id="saved-translation-title">Hatırlayamadıklarım <span className="muted">({saved.length})</span></h2>
-          <p className="muted">“Hatırlayamadım” veya “Unutabilirim” dediğin kartlar bu tarayıcıda saklanır. “Hatırladım” dediğinde kart listeden çıkar.</p>
+          {verbs ? <p className="muted">Yanlış yazdığın veya hatırlamakta zorlandığın fiiller bu tarayıcıda saklanır. Doğru cevapladığında listeden çıkar.</p>
+            : <p className="muted">“Hatırlayamadım” veya “Unutabilirim” dediğin kartlar bu tarayıcıda saklanır. “Hatırladım” dediğinde kart listeden çıkar.</p>}
           {saved.length > 0 && <>
             <button className="secondary wide" onClick={() => start(saved, "review")}>
               <RotateCcw size={17} /> Bu kartları tekrar et
@@ -100,6 +108,16 @@ export default function TurkishEnglishLearning({ onSessionChange }: { onSessionC
             </details>
           </>}
         </section>
+        {verbs && <details className="phrase-details">
+          <summary>Tüm fiiller ({cards.length})</summary>
+          <ul className="phrase-list">
+            {cards.map(card => <li key={card.id}><details>
+              <summary><span lang="tr">{card.turkish}</span> → <strong lang="en">{card.english}</strong></summary>
+              <p lang="tr">{card.exampleTurkish}</p>
+              <p lang="en">{card.example}</p>
+            </details></li>)}
+          </ul>
+        </details>}
       </section>
     </main>
   );

@@ -98,7 +98,7 @@ export default function App() {
   const [words, setWords] = useState<RecordWord[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
-  const [page, setPage] = useState<"study" | "words" | "settings" | "phrases" | "verbs" | "turkish-english">("study");
+  const [page, setPage] = useState<"study" | "words" | "settings" | "phrases" | "verbs" | "turkish-english" | "translation-verbs">("study");
   const [specialSessionActive, setSpecialSessionActive] = useState(false);
   const [size, setSize] = useState<number | "all">(() => {
     try {
@@ -161,7 +161,7 @@ export default function App() {
     if (selectedWords.length) setSession(createSession(mode, effectiveKind, selectedWords, size));
   }
   function selectView(value: string) {
-    if (value === "words" || value === "settings" || ((value === "phrases" || value === "verbs" || value === "turkish-english") && !japanese)) setPage(value);
+    if (value === "words" || value === "settings" || ((value === "phrases" || value === "verbs" || value === "turkish-english" || value === "translation-verbs") && !japanese)) setPage(value);
     else {
       setPage("study");
       setMode(value === "review" ? "cards" : value as Mode);
@@ -185,6 +185,7 @@ export default function App() {
             {Object.entries(modeNames).filter(([id]) => id !== "gap").map(([id, name]) => <option key={id} value={id}>{name}</option>)}
             {!japanese && <option value="turkish-english">Türkçe → İngilizce kartlar</option>}
             <option value="review">Gördüğüm kelimeler</option>
+            {!japanese && <option value="translation-verbs">Fiiller · Türkçe → İngilizce</option>}
             {!japanese && <option value="verbs">Fiiller · Geçmiş zaman</option>}
           </optgroup>
           <optgroup label="Koleksiyon">
@@ -194,9 +195,9 @@ export default function App() {
           </optgroup>
         </select>
       </div>
-      {page === "turkish-english" && !japanese ? (
+      {(page === "turkish-english" || page === "translation-verbs") && !japanese ? (
         <Suspense fallback={<main className="loading"><p>Kartlar hazırlanıyor…</p></main>}>
-          <TurkishEnglishLearning onSessionChange={setSpecialSessionActive} />
+          <TurkishEnglishLearning key={page} verbs={page === "translation-verbs"} onSessionChange={setSpecialSessionActive} />
         </Suspense>
       ) : page === "verbs" && !japanese ? <Suspense fallback={<main className="loading"><p>Fiiller hazırlanıyor…</p></main>}><VerbLearning onSessionChange={setSpecialSessionActive} /></Suspense> : page === "phrases" && !japanese ? <Suspense fallback={<main className="loading"><p>Kalıplar hazırlanıyor…</p></main>}><PhraseLearning onSessionChange={setSpecialSessionActive} /></Suspense> : loading ? (
         <main className="loading">
@@ -1061,7 +1062,7 @@ export function StudySession({
         <>
           {initial.mode !== "cards" && (
             <p className="session-instruction muted">
-              {current?.verb ? "Fiilin ikinci hâlini (Past simple) yaz." : initial.mode === "gap" ? "Cümledeki eksik kelimeyi yaz." : initial.mode === "quiz" ? current && isAlphabet(current) ? "Doğru romaji okunuşunu seç." : "Doğru Türkçe karşılığını seç." : initial.mode === "write" ? current && isAlphabet(current) ? "Okunuşun kana karakterini yaz." : language === "ja" ? "Japonca veya romaji karşılığını yaz." : "İngilizce karşılığını yaz." : "Önce kelimeyi, sonra anlamını veya okunuşunu seç."}
+              {turkishFirst ? "Fiilin İngilizce yalın hâlini yaz." : current?.verb ? "Fiilin ikinci hâlini (Past simple) yaz." : initial.mode === "gap" ? "Cümledeki eksik kelimeyi yaz." : initial.mode === "quiz" ? current && isAlphabet(current) ? "Doğru romaji okunuşunu seç." : "Doğru Türkçe karşılığını seç." : initial.mode === "write" ? current && isAlphabet(current) ? "Okunuşun kana karakterini yaz." : language === "ja" ? "Japonca veya romaji karşılığını yaz." : "İngilizce karşılığını yaz." : "Önce kelimeyi, sonra anlamını veya okunuşunu seç."}
             </p>
           )}
           {initial.mode === "cards" && current && (
@@ -1158,13 +1159,14 @@ export function StudySession({
                 if (input.trim() && !pending)
                   void answer(
                     current,
-                    (initial.mode === "gap" ? isGapAnswer(current, input) : isAnswer(current, input)) ? "known" : "unknown",
+                    (initial.mode === "gap" ? isGapAnswer(current, input) : isAnswer(current, turkishFirst ? input.trim().replace(/^to\s+/i, "") : input)) ? "known" : "unknown",
                   );
               }}
             >
               <div className="writing-prompt">
                 <span className="card-caption">{current.verb ? "YALIN HÂL · V1" : initial.mode === "gap" ? "EKSİK KELİME" : isAlphabet(current) ? "ROMAJİ" : "TÜRKÇE"}</span>
                 <h2 lang={current.verb || initial.mode === "gap" ? "en" : "tr"}>{current.verb ? current.verb.base : initial.mode === "gap" ? current.phrase?.gap.sentence : current.turkish}</h2>
+                {turkishFirst && <p className="muted" lang="tr">{current.exampleTurkish}</p>}
                 {current.verb && <p className="muted" lang="tr">{current.turkish}</p>}
                 {initial.mode === "gap" && <p className="muted">{current.phrase?.translation}</p>}
                 {isAlphabet(current) && current.romaji === "o" && <p className="small muted">{primaryText(current) === "を" || primaryText(current) === "ヲ" ? "Nesne parçacığı olarak kullanılan karakter." : "Beş temel ünlüden biri."}</p>}
@@ -1202,6 +1204,10 @@ export function StudySession({
                 >
                   Kontrol et <ArrowRight size={18} />
                 </button>
+              )}
+              {turkishFirst && !feedback && (
+                <button type="button" className="secondary wide" disabled={busy || !!pending}
+                  onClick={() => void answer(current, "unknown")}>Hatırlayamadım</button>
               )}
             </form>
           )}
