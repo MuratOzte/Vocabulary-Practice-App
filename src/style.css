@@ -1946,3 +1946,30 @@ svg {
     padding-inline: 22px;
   }
 }
+
+.translation-study .simple-mode-intro {
+  padding: 28px 8px;
+}
+.translation-saved {
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.translation-saved h2 {
+  font-size: 19px;
+}
+.translation-saved > p {
+  margin: 8px 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.translation-saved > p:last-child {
+  margin-bottom: 0;
+}
+.card-session .translation-flashcard {
+  min-height: 190px;
+}
+.card-session .translation-flashcard .example-sentence {
+  margin: 0;
+}

@@ -51,6 +51,7 @@ import { readBackupFile } from "./backup";
 
 const PhraseLearning = lazy(() => import("./PhraseLearning").then(module => ({ default: module.PhraseLearning })));
 const VerbLearning = lazy(() => import("./VerbLearning").then(module => ({ default: module.VerbLearning })));
+const TurkishEnglishLearning = lazy(() => import("./TurkishEnglishLearning"));
 const modeNames = {
   cards: "Ezberle",
   quiz: "Anlam testi",
@@ -97,8 +98,8 @@ export default function App() {
   const [words, setWords] = useState<RecordWord[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
-  const [page, setPage] = useState<"study" | "words" | "settings" | "phrases" | "verbs">("study");
-  const [phraseSessionActive, setPhraseSessionActive] = useState(false);
+  const [page, setPage] = useState<"study" | "words" | "settings" | "phrases" | "verbs" | "turkish-english">("study");
+  const [specialSessionActive, setSpecialSessionActive] = useState(false);
   const [size, setSize] = useState<number | "all">(() => {
     try {
       const saved = localStorage.getItem(sizeKey);
@@ -160,7 +161,7 @@ export default function App() {
     if (selectedWords.length) setSession(createSession(mode, effectiveKind, selectedWords, size));
   }
   function selectView(value: string) {
-    if (value === "words" || value === "settings" || ((value === "phrases" || value === "verbs") && !japanese)) setPage(value);
+    if (value === "words" || value === "settings" || ((value === "phrases" || value === "verbs" || value === "turkish-english") && !japanese)) setPage(value);
     else {
       setPage("study");
       setMode(value === "review" ? "cards" : value as Mode);
@@ -179,9 +180,10 @@ export default function App() {
         </a>
       </nav>
       <div className="mode-picker">
-        <select aria-label="Mod seç" value={page === "study" ? ((session?.kind ?? kind) === "review" ? "review" : (session?.mode ?? mode)) : page} onChange={e => selectView(e.target.value)} disabled={!!session || phraseSessionActive}>
+        <select aria-label="Mod seç" value={page === "study" ? ((session?.kind ?? kind) === "review" ? "review" : (session?.mode ?? mode)) : page} onChange={e => selectView(e.target.value)} disabled={!!session || specialSessionActive}>
           <optgroup label="Çalışma modları">
             {Object.entries(modeNames).filter(([id]) => id !== "gap").map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+            {!japanese && <option value="turkish-english">Türkçe → İngilizce kartlar</option>}
             <option value="review">Gördüğüm kelimeler</option>
             {!japanese && <option value="verbs">Fiiller · Geçmiş zaman</option>}
           </optgroup>
@@ -192,7 +194,11 @@ export default function App() {
           </optgroup>
         </select>
       </div>
-      {page === "verbs" && !japanese ? <Suspense fallback={<main className="loading"><p>Fiiller hazırlanıyor…</p></main>}><VerbLearning onSessionChange={setPhraseSessionActive} /></Suspense> : page === "phrases" && !japanese ? <Suspense fallback={<main className="loading"><p>Kalıplar hazırlanıyor…</p></main>}><PhraseLearning onSessionChange={setPhraseSessionActive} /></Suspense> : loading ? (
+      {page === "turkish-english" && !japanese ? (
+        <Suspense fallback={<main className="loading"><p>Kartlar hazırlanıyor…</p></main>}>
+          <TurkishEnglishLearning onSessionChange={setSpecialSessionActive} />
+        </Suspense>
+      ) : page === "verbs" && !japanese ? <Suspense fallback={<main className="loading"><p>Fiiller hazırlanıyor…</p></main>}><VerbLearning onSessionChange={setSpecialSessionActive} /></Suspense> : page === "phrases" && !japanese ? <Suspense fallback={<main className="loading"><p>Kalıplar hazırlanıyor…</p></main>}><PhraseLearning onSessionChange={setSpecialSessionActive} /></Suspense> : loading ? (
         <main className="loading">
           <div className="loader" />
           <p>Kelimeler hazırlanıyor…</p>
@@ -885,12 +891,14 @@ export function StudySession({
   onUpdate,
   onExit,
   saveReview,
+  turkishFirst = false,
 }: {
   initial: Session;
   allWords: RecordWord[];
   onUpdate: (w: RecordWord) => void;
   onExit: () => void;
   saveReview?: (progress: Progress) => Promise<void>;
+  turkishFirst?: boolean;
 }) {
   const language = useLanguage();
   const languageName = language === "ja" ? "Japonca" : "İngilizce";
@@ -926,6 +934,10 @@ export function StudySession({
   const lock = useRef(false);
   const finished = initial.mode === "match" ? batch.length === 0 : !current;
   const count = session.history.length;
+  const turkishFront = turkishFirst || !!current?.phrase;
+  const ratingLabels = turkishFirst
+    ? { ...labels, unknown: "Hatırlayamadım", known: "Hatırladım" }
+    : labels;
   function applyNext(updated: Session) {
     sessionRef.current = updated;
     setSession(updated);
@@ -1005,7 +1017,7 @@ export function StudySession({
         >
           <ArrowLeft size={18} /> Çalışmaya dön
         </button>
-        <span className="small muted">{initial.kind === "review" ? "Gördüğüm kelimeler" : modeNames[initial.mode]}</span>
+        <span className="small muted">{turkishFirst ? "Türkçe → İngilizce" : initial.kind === "review" ? "Gördüğüm kelimeler" : modeNames[initial.mode]}</span>
         <span className="session-counter">
           {count} / {initial.limit}
         </span>
@@ -1034,12 +1046,12 @@ export function StudySession({
             {(["known", "uncertain", "unknown"] as Rating[]).map((r) => (
               <div key={r}>
                 <strong>{session.results.filter((s) => s === r).length}</strong>
-                <span>{labels[r]}</span>
+                <span>{ratingLabels[r]}</span>
               </div>
             ))}
           </div>
           <p className="muted small">
-            Bir sonraki tekrar zamanı cevaplarına göre güncellendi.
+            {turkishFirst ? "Zorlandığın kartları Hatırlayamadıklarım bölümünde tekrar edebilirsin." : "Bir sonraki tekrar zamanı cevaplarına göre güncellendi."}
           </p>
           <button className="primary" onClick={onExit}>
             Çalışmaya dön <ArrowRight size={18} />
@@ -1055,17 +1067,18 @@ export function StudySession({
           {initial.mode === "cards" && current && (
             <div className="cards-workspace">
               <button
-                className={`flashcard ${current.phrase ? "phrase-flashcard" : ""} ${flipped ? "flipped" : ""}`}
-                aria-describedby={flipped ? "flash-meaning" : "flash-word"}
+                className={`flashcard ${current.phrase ? "phrase-flashcard" : ""} ${turkishFirst ? "translation-flashcard" : ""} ${flipped ? "flipped" : ""}`}
+                aria-describedby={[flipped ? "flash-meaning" : "flash-word", turkishFirst && (flipped ? "flash-example-en" : "flash-example-tr")].filter(Boolean).join(" ")}
                 aria-label={
-                  current.verb ? flipped ? "Fiilin yalın hâlini göster" : "Fiilin ikinci hâlini göster" : current.phrase ? flipped ? "Türkçe ipucunu göster" : "İngilizce kalıbı göster" : flipped ? `${languageName} kelimeyi göster` : isAlphabet(current) ? "Romaji okunuşunu göster" : "Türkçe anlamı göster"
+                  turkishFirst ? flipped ? "Türkçe kelimeyi göster" : "İngilizce çeviriyi göster" : current.verb ? flipped ? "Fiilin yalın hâlini göster" : "Fiilin ikinci hâlini göster" : current.phrase ? flipped ? "Türkçe ipucunu göster" : "İngilizce kalıbı göster" : flipped ? `${languageName} kelimeyi göster` : isAlphabet(current) ? "Romaji okunuşunu göster" : "Türkçe anlamı göster"
                 }
                 onClick={() => !busy && !pending && setFlipped((v) => !v)}
               >
                 <div className="flashcard-inner">
                   <div className="flash-face flash-front" aria-hidden={flipped}>
-                    <span className="card-caption">{current.verb ? "YALIN HÂL · V1" : current.phrase ? "TÜRKÇE" : languageName.toLocaleUpperCase("tr")}</span>
-                    <strong id="flash-word" lang={current.phrase ? "tr" : language}>{current.verb ? current.verb.base : current.phrase ? current.turkish : primaryText(current)}</strong>
+                    <span className="card-caption">{current.verb ? "YALIN HÂL · V1" : turkishFront ? "TÜRKÇE" : languageName.toLocaleUpperCase("tr")}</span>
+                    <strong id="flash-word" lang={turkishFront ? "tr" : language}>{current.verb ? current.verb.base : turkishFront ? current.turkish : primaryText(current)}</strong>
+                    {turkishFirst && <span id="flash-example-tr" className="example-sentence" lang="tr">{current.exampleTurkish}</span>}
                     {current.verb && <span className="small muted" lang="tr">{current.turkish}</span>}
                     <WordReading word={current} reveal={!isAlphabet(current)} />
                     <span className="flip-hint">
@@ -1073,17 +1086,17 @@ export function StudySession({
                     </span>
                   </div>
                   <div className="flash-face flash-back" aria-hidden={!flipped}>
-                    <span className="card-caption">{current.verb ? "İKİNCİ HÂL · V2" : current.phrase ? "İNGİLİZCE KALIP" : isAlphabet(current) ? "ROMAJİ" : "TÜRKÇE"}</span>
-                    <strong id="flash-meaning" lang={current.phrase || current.verb ? "en" : undefined}>{current.verb ? flipped ? [current.english, ...current.alternatives].join(" / ") : "" : current.phrase ? flipped ? primaryText(current) : "" : !isAlphabet(current) || flipped ? current.turkish : ""}</strong>
-                    {!current.phrase && !current.verb && <span className="small muted" lang={language}>{primaryText(current)}</span>}
+                    <span className="card-caption">{current.verb ? "İKİNCİ HÂL · V2" : current.phrase ? "İNGİLİZCE KALIP" : turkishFirst ? "İNGİLİZCE" : isAlphabet(current) ? "ROMAJİ" : "TÜRKÇE"}</span>
+                    <strong id="flash-meaning" lang={turkishFront || current.verb ? "en" : undefined}>{current.verb ? flipped ? [current.english, ...current.alternatives].join(" / ") : "" : turkishFront ? flipped ? primaryText(current) : "" : !isAlphabet(current) || flipped ? current.turkish : ""}</strong>
+                    {!turkishFront && !current.verb && <span className="small muted" lang={language}>{primaryText(current)}</span>}
                     {current.verb && flipped && <p className="small muted">{current.verb.note ?? current.turkish}</p>}
                     {flipped && <WordReading word={current} />}
-                    {flipped && <ExampleSentence word={current} />}
+                    {flipped && (turkishFirst ? <span id="flash-example-en" className="example-sentence" lang="en">{current.example}</span> : <ExampleSentence word={current} />)}
                     {flipped && <PhraseNotes word={current} />}
                   </div>
                 </div>
               </button>
-              <div className="card-pronunciation">{(!current.phrase || flipped) && <PronunciationButton text={current.verb ? flipped ? current.example! : current.verb.base : primaryText(current)} />}</div>
+              <div className="card-pronunciation">{(!turkishFront || flipped) && <PronunciationButton text={current.verb ? flipped ? current.example! : current.verb.base : primaryText(current)} />}</div>
               <div className={`rating-buttons ${flipped ? "revealed" : ""}`}>
                 {(["unknown", "uncertain", "known"] as Rating[]).map((r) => (
                   <button
@@ -1099,7 +1112,7 @@ export function StudySession({
                     ) : (
                       <Check size={17} />
                     )}
-                    <span>{labels[r]}</span>
+                    <span>{ratingLabels[r]}</span>
                   </button>
                 ))}
               </div>
