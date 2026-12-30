@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, expect, it } from "vitest";
 import App from "./App";
 import { translationCards } from "./data/translation-cards";
+import { translationVerbs } from "./data/translation-verbs";
 import { loadWords } from "./db";
 import { LanguageProvider } from "./language";
 
@@ -61,4 +62,36 @@ it("offers the deck only on the English page", async () => {
   render(<LanguageProvider language="ja"><App /></LanguageProvider>);
   await screen.findByText("Japonca yazım ve okunuş rehberi");
   expect(screen.queryByRole("option", { name: "Türkçe → İngilizce kartlar" })).toBeNull();
+});
+
+it("offers 150 distinct verbs with paired examples and separate progress keys", () => {
+  const general = new Set(translationCards.map(card => card.id));
+  expect(translationVerbs).toHaveLength(150);
+  expect(new Set(translationVerbs.map(card => card.english)).size).toBe(150);
+  for (const card of translationVerbs) {
+    expect(general.has(card.id)).toBe(false);
+    expect([card.turkish, card.exampleTurkish, card.example].every(value => value?.trim())).toBe(true);
+  }
+});
+
+it("lets learners write base forms and review missed verbs as cards", async () => {
+  render(<App />);
+  fireEvent.change(screen.getByLabelText("Mod seç"), { target: { value: "translation-verbs" } });
+  fireEvent.click(await screen.findByRole("button", { name: "Yeni kartlara başla" }));
+  expect(screen.getByText("gitmek")).toBeTruthy();
+  expect(screen.getByText(translationVerbs[0].exampleTurkish!)).toBeTruthy();
+  fireEvent.change(screen.getByLabelText("İngilizce cevabın"), { target: { value: "to go" } });
+  fireEvent.click(screen.getByText("Kontrol et"));
+  await screen.findByText("Doğru, hatırladın.");
+  fireEvent.click(screen.getByText("Devam"));
+  fireEvent.click(screen.getByText("Hatırlayamadım"));
+  fireEvent.click(await screen.findByText("Devam"));
+  fireEvent.click(screen.getByRole("button", { name: "Çalışmaya dön" }));
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Çalışmaya dön" }));
+  await screen.findByRole("heading", { name: "Hatırlayamadıklarım (1)" });
+  fireEvent.click(screen.getByRole("button", { name: "Ezber kartları" }));
+  fireEvent.click(screen.getByText("Bu kartları tekrar et"));
+  expect(screen.getByText("gelmek")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "İngilizce çeviriyi göster" }));
+  expect(screen.getByText("come")).toBeTruthy();
 });

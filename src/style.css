@@ -1973,3 +1973,7 @@ svg {
 .card-session .translation-flashcard .example-sentence {
   margin: 0;
 }
+.write-workspace .primary + .secondary,
+.translation-saved + .phrase-details {
+  margin-top: 12px;
+}
