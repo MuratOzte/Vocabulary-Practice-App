@@ -49,6 +49,7 @@ import {
 } from "./db";
 import { readBackupFile } from "./backup";
 
+const Ielts = lazy(() => import("./Ielts"));
 const PhraseLearning = lazy(() => import("./PhraseLearning").then(module => ({ default: module.PhraseLearning })));
 const VerbLearning = lazy(() => import("./VerbLearning").then(module => ({ default: module.VerbLearning })));
 const TurkishEnglishLearning = lazy(() => import("./TurkishEnglishLearning"));
@@ -98,7 +99,7 @@ export default function App() {
   const [words, setWords] = useState<RecordWord[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
-  const [page, setPage] = useState<"study" | "words" | "settings" | "phrases" | "verbs" | "turkish-english" | "translation-verbs">("study");
+  const [page, setPage] = useState<"study" | "words" | "settings" | "phrases" | "verbs" | "turkish-english" | "translation-verbs" | "ielts">(!japanese && new URLSearchParams(window.location.search).get("mod") === "ielts" ? "ielts" : "study");
   const [specialSessionActive, setSpecialSessionActive] = useState(false);
   const [size, setSize] = useState<number | "all">(() => {
     try {
@@ -161,7 +162,7 @@ export default function App() {
     if (selectedWords.length) setSession(createSession(mode, effectiveKind, selectedWords, size));
   }
   function selectView(value: string) {
-    if (value === "words" || value === "settings" || ((value === "phrases" || value === "verbs" || value === "turkish-english" || value === "translation-verbs") && !japanese)) setPage(value);
+    if (value === "words" || value === "settings" || ((value === "ielts" || value === "phrases" || value === "verbs" || value === "turkish-english" || value === "translation-verbs") && !japanese)) setPage(value);
     else {
       setPage("study");
       setMode(value === "review" ? "cards" : value as Mode);
@@ -183,6 +184,7 @@ export default function App() {
         <select aria-label="Mod seç" value={page === "study" ? ((session?.kind ?? kind) === "review" ? "review" : (session?.mode ?? mode)) : page} onChange={e => selectView(e.target.value)} disabled={!!session || specialSessionActive}>
           <optgroup label="Çalışma modları">
             {Object.entries(modeNames).filter(([id]) => id !== "gap").map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+            {!japanese && <option value="ielts">IELTS · Paraphrase</option>}
             {!japanese && <option value="turkish-english">Türkçe → İngilizce kartlar</option>}
             <option value="review">Gördüğüm kelimeler</option>
             {!japanese && <option value="translation-verbs">Fiiller · Türkçe → İngilizce</option>}
@@ -195,7 +197,9 @@ export default function App() {
           </optgroup>
         </select>
       </div>
-      {(page === "turkish-english" || page === "translation-verbs") && !japanese ? (
+      {page === "ielts" && !japanese ? (
+        <Suspense fallback={<main className="loading">IELTS hazırlanıyor…</main>}><Ielts /></Suspense>
+      ) : (page === "turkish-english" || page === "translation-verbs") && !japanese ? (
         <Suspense fallback={<main className="loading"><p>Kartlar hazırlanıyor…</p></main>}>
           <TurkishEnglishLearning key={page} verbs={page === "translation-verbs"} onSessionChange={setSpecialSessionActive} />
         </Suspense>
