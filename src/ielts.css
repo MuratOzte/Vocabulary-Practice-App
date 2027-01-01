@@ -1,0 +1,28 @@
+.main.ielts { max-width: 578px; padding-top: 20px; overflow-wrap: anywhere; }
+.ielts h1 { text-align: center; font-size: 30px; letter-spacing: -1px; }
+.ielts-tabs { display: flex; background: #edeee7; border-radius: 12px; padding: 4px; margin: 16px 0 24px; }
+.ielts-tabs button { flex: 1; font-size: 13px; padding: 11px 3px; border-radius: 9px; color: #565d50; }
+.ielts-tabs [aria-pressed=true] { background: white; color: var(--ink); box-shadow: 0 1px 4px #20251416; font-weight: 650; }
+.ielts-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ielts .session-progress { margin: 9px 0 16px; height: 4px; }
+.ielts-prompt, .ielts form { background: #edf1e7; border-radius: 16px; padding: 21px; margin-bottom: 16px; }
+.ielts-prompt { text-align: center; color: #505c47; font-size: 13px; }
+.ielts .question-word { padding: 9px 0; color: #263220; font-size: clamp(24px, 6vw, 34px); font-weight: 650; }
+.ielts-prompt p[lang] { font-size: 15px; font-style: italic; }
+.ielts .answer-option { min-height: 54px; padding: 12px 16px; }
+.ielts .option-letter { color: #58674c; flex-shrink: 0; }
+.ielts .incorrect:disabled { background: #faeae5; border-color: #d89887; opacity: 1; }
+.ielts-result, .ielts-feedback, .ielts form { display: grid; gap: 14px; margin-top: 18px; }
+.ielts-result, .ielts-feedback { text-align: center; font-size: 14px; }
+.ielts input { display: block; width: 100%; padding: 12px; font-size: 16px; border: 1px solid #dedfd7; border-radius: 9px; margin-top: 5px; background: white; }
+.ielts input[type=search] { margin: 16px 0; }
+.ielts label { font-size: 13px; }
+.ielts table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; font-size: 14px; }
+.ielts td, .ielts th { padding: 13px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ielts thead { color: #59654c; }
+@media (max-width: 480px) {
+  .ielts table, .ielts-tabs button { font-size: 12px; }
+  .ielts th, .ielts td { padding: 12px 3px; }
+  .ielts .primary { padding-inline: 12px; }
+  .ielts-prompt { padding: 15px; }
+}
