@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
 import Ielts from "./Ielts";
 import { ielts } from "./data/ielts";
 
-afterEach(() => { cleanup(); localStorage.clear(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); });
 
 it("offers English paraphrases only and retries only mistakes", () => {
   const { container } = render(<Ielts/>);
@@ -31,6 +31,13 @@ it("offers English paraphrases only and retries only mistakes", () => {
   expect(seen.size).toBe(ielts.length);
   fireEvent.click(screen.getByText("Yanlışları tekrarla (1)"));
   expect(screen.getByText("Soru 1 / 1")).toBeTruthy();
+  const repeat = ielts.find(e => screen.queryByText(e.term))!;
+  fireEvent.click(screen.getByText(repeat.paraphrase));
+  fireEvent.click(screen.getByText("Sonucu gör"));
+  expect(screen.getByText(/İlk tekrar/)).toBeTruthy();
+  cleanup();
+  render(<Ielts/>);
+  expect(screen.getByText(/tüm kelimeleri tamamladın/)).toBeTruthy();
 });
 
 it("rejects duplicates and persists new entries across mounts", () => {
@@ -49,4 +56,31 @@ it("rejects duplicates and persists new entries across mounts", () => {
   render(<Ielts/>);
   fireEvent.click(screen.getByText("Kelime listesi"));
   expect(screen.getByRole("rowheader", {name: /Income/})).toBeTruthy();
+});
+
+it("keeps a correct answer out for exactly 24 hours even on reload before advancing", () => {
+  vi.useFakeTimers();
+  render(<Ielts/>);
+  const word = ielts.find(e => screen.queryByText(e.term))!;
+  fireEvent.click(screen.getByText(word.paraphrase));
+  cleanup();
+  vi.advanceTimersByTime(86400000 - 1);
+  render(<Ielts/>);
+  expect(screen.getByText(`Soru 1 / ${ielts.length - 1}`)).toBeTruthy();
+  act(() => vi.advanceTimersByTime(1));
+  cleanup();
+  render(<Ielts/>);
+  expect(screen.getByText(`Soru 1 / ${ielts.length}`)).toBeTruthy();
+});
+
+it("offers due words without refreshing an open results page", () => {
+  vi.useFakeTimers();
+  for (const entry of ielts) {
+    localStorage.setItem("kelime-ielts-due:" + entry.term.toLowerCase(), String(Date.now() + 5000));
+  }
+  render(<Ielts/>);
+  expect(screen.getByText(/İlk tekrar/)).toBeTruthy();
+  act(() => vi.advanceTimersByTime(5000));
+  fireEvent.click(screen.getByText(/Çalışmaya devam et/));
+  expect(screen.getByText(`Soru 1 / ${ielts.length}`)).toBeTruthy();
 });
